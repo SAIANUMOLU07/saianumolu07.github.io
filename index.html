@@ -2820,7 +2820,7 @@
            -------------------------------------------------------------------- */
         const visitorCountEl = document.getElementById("visitor-count");
         if (visitorCountEl && typeof fetch === "function") {
-          const VISIT_FLAG = "sa-portfolio-visited";
+          const VISIT_FLAG = "sa_visited_session";
           let hasVisited = false;
 
           try {
@@ -2830,17 +2830,17 @@
           }
 
           const endpoint = hasVisited
-            ? "https://api.counterapi.dev/v1/saianumolu07-portfolio/visits"
-            : "https://api.counterapi.dev/v1/saianumolu07-portfolio/visits/up";
+            ? "https://abacus.jasoncameron.dev/get/saianumolu07-portfolio/visits"
+            : "https://abacus.jasoncameron.dev/hit/saianumolu07-portfolio/visits";
 
           fetch(endpoint)
             .then(function (res) {
-              if (!res.ok) throw new Error("Counter API error");
+              if (!res.ok) throw new Error("Abacus counter API error");
               return res.json();
             })
             .then(function (data) {
-              if (data && typeof data.count === "number") {
-                visitorCountEl.textContent = String(data.count).padStart(
+              if (data && typeof data.value === "number" && Number.isFinite(data.value)) {
+                visitorCountEl.textContent = String(data.value).padStart(
                   5,
                   "0",
                 );
