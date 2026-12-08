@@ -23,58 +23,44 @@
         --bg: #0b0b0d;
         --surface: #121216;
         --surface-hover: rgba(255, 255, 255, 0.035);
-        --pill-bg: rgba(255, 255, 255, 0.045);
-        --pill-border: rgba(255, 255, 255, 0.09);
+        --header-bg: rgba(11, 11, 13, 0.82);
         --text-primary: #f4f4f5;
         --text-secondary: #a1a1aa;
         --text-muted: #71717a;
-        --border: rgba(255, 255, 255, 0.09);
-        --border-strong: rgba(255, 255, 255, 0.16);
-        --dot-color: rgba(255, 255, 255, 0.075);
-        --accent: #ec4899;
-        --accent-soft: rgba(236, 72, 153, 0.14);
-        --live-dot: #10b981;
-        --nav-bg: rgba(11, 11, 13, 0.82);
-        --modal-backdrop: rgba(0, 0, 0, 0.72);
-        --modal-bg: #121216;
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-        --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.55);
-
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.14);
+        --accent: #34d399;
+        --status-green: #22c55e;
+        --say-hello-color: #ffffff;
+        --tag-bg: rgba(255, 255, 255, 0.045);
+        --tag-border: rgba(255, 255, 255, 0.09);
         --font-sans:
           "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
           sans-serif;
         --font-mono:
           "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
           Consolas, monospace;
-        --radius-sm: 6px;
-        --radius-md: 10px;
-        --radius-lg: 14px;
       }
 
       html[data-theme="light"] {
         --bg: #f9f9fb;
         --surface: #ffffff;
         --surface-hover: rgba(0, 0, 0, 0.03);
-        --pill-bg: rgba(0, 0, 0, 0.035);
-        --pill-border: rgba(0, 0, 0, 0.09);
+        --header-bg: rgba(249, 249, 251, 0.85);
         --text-primary: #18181b;
         --text-secondary: #52525b;
         --text-muted: #71717a;
-        --border: rgba(0, 0, 0, 0.09);
-        --border-strong: rgba(0, 0, 0, 0.18);
-        --dot-color: rgba(0, 0, 0, 0.085);
-        --accent: #db2777;
-        --accent-soft: rgba(219, 39, 119, 0.1);
-        --live-dot: #059669;
-        --nav-bg: rgba(249, 249, 251, 0.85);
-        --modal-backdrop: rgba(24, 24, 27, 0.45);
-        --modal-bg: #ffffff;
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
-        --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.16);
+        --border: rgba(0, 0, 0, 0.08);
+        --border-strong: rgba(0, 0, 0, 0.15);
+        --accent: #059669;
+        --status-green: #16a34a;
+        --say-hello-color: #111114;
+        --tag-bg: rgba(0, 0, 0, 0.04);
+        --tag-border: rgba(0, 0, 0, 0.09);
       }
 
       /* ==========================================================================
-       2. Base Reset & Dot-Grid Canvas
+       2. Base Reset & Editorial Container
        ========================================================================== */
       *,
       *::before,
@@ -91,20 +77,15 @@
       }
 
       body {
-        font-family: var(--font-sans);
         background-color: var(--bg);
         color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-size: 15px;
         line-height: 1.65;
         min-height: 100vh;
-        background-image: radial-gradient(
-          var(--dot-color) 1px,
-          transparent 1px
-        );
-        background-size: 24px 24px;
-        background-position: 0 0;
         transition:
-          background-color 0.25s ease,
-          color 0.25s ease;
+          background-color 0.2s ease,
+          color 0.2s ease;
       }
 
       a {
@@ -120,52 +101,40 @@
         cursor: pointer;
       }
 
-      button:focus-visible,
-      a:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-        border-radius: 4px;
-      }
-
-      /* ==========================================================================
-       3. Layout Container & Top Navigation
-       ========================================================================== */
       .container {
         width: 100%;
-        max-width: 720px;
+        max-width: 740px;
         margin: 0 auto;
         padding: 0 24px;
       }
 
+      /* ==========================================================================
+       3. Sticky Top Navigation Bar
+       ========================================================================== */
       .site-header {
         position: sticky;
         top: 0;
         z-index: 40;
-        background-color: var(--nav-bg);
+        background-color: var(--header-bg);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--border);
-        transition:
-          background-color 0.25s ease,
-          border-color 0.25s ease;
       }
 
       .nav-inner {
+        height: 58px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        height: 64px;
         gap: 16px;
       }
 
       .monogram {
-        font-weight: 700;
-        font-size: 1.05rem;
-        letter-spacing: -0.03em;
+        font-family: var(--font-mono);
+        font-size: 0.92rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
         color: var(--text-primary);
-        display: inline-flex;
-        align-items: center;
-        padding: 4px 0;
       }
 
       .monogram-dot {
@@ -175,7 +144,7 @@
       .nav-right {
         display: flex;
         align-items: center;
-        gap: 18px;
+        gap: 20px;
       }
 
       .nav-links {
@@ -188,18 +157,19 @@
         font-family: var(--font-mono);
         font-size: 0.78rem;
         color: var(--text-secondary);
-        transition: color 0.18s ease;
-        padding: 4px 2px;
+        transition: color 0.16s ease;
       }
 
-      .nav-link:hover {
+      .nav-link:hover,
+      .nav-link:focus-visible {
         color: var(--text-primary);
+        outline: none;
       }
 
       .theme-toggle {
-        width: 36px;
-        height: 36px;
-        border-radius: var(--radius-sm);
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
         border: 1px solid var(--border);
         background-color: var(--surface);
         color: var(--text-secondary);
@@ -207,137 +177,95 @@
         align-items: center;
         justify-content: center;
         transition:
-          color 0.18s ease,
-          border-color 0.18s ease,
-          background-color 0.18s ease,
-          transform 0.15s ease;
+          border-color 0.16s ease,
+          color 0.16s ease,
+          background-color 0.16s ease;
       }
 
       .theme-toggle:hover {
-        color: var(--text-primary);
         border-color: var(--border-strong);
-        transform: translateY(-1px);
+        color: var(--text-primary);
+        background-color: var(--surface-hover);
       }
 
-      .icon-sun,
-      .icon-moon {
-        width: 17px;
-        height: 17px;
-        display: block;
+      .theme-toggle svg {
+        width: 16px;
+        height: 16px;
       }
 
-      /* Show sun in dark mode, moon in light mode */
-      html[data-theme="dark"] .icon-moon {
-        display: none;
-      }
-
+      html[data-theme="dark"] .icon-moon,
       html[data-theme="light"] .icon-sun {
         display: none;
       }
 
       /* ==========================================================================
-       4. Main Content & Section Rhythm
+       4. Main Layout & Hero Section
        ========================================================================== */
       main {
-        padding-top: 72px;
-        padding-bottom: 88px;
+        padding-top: 68px;
+        padding-bottom: 84px;
       }
 
-      .section {
-        padding-top: 56px;
-        margin-top: 56px;
-        border-top: 1px solid var(--border);
-        scroll-margin-top: 84px;
-      }
-
-      .section-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 24px;
-      }
-
-      .section-heading {
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        font-weight: 500;
-        letter-spacing: -0.01em;
-        color: var(--text-secondary);
-      }
-
-      /* ==========================================================================
-       5. Hero / Intro & Single-Element Greeting Cycle
-       ========================================================================== */
       .hero-headline {
-        font-size: clamp(1.95rem, 4.6vw, 2.55rem);
-        font-weight: 600;
+        font-size: clamp(1.75rem, 4vw, 2.35rem);
+        font-weight: 700;
+        line-height: 1.25;
         letter-spacing: -0.03em;
-        line-height: 1.42;
-        color: var(--text-primary);
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
-        column-gap: 0.28em;
-        row-gap: 0.1em;
-        margin-bottom: 24px;
+        gap: 0.28em;
+        margin-bottom: 10px;
       }
 
-      /* Inline-block container with overflow: hidden and generous vertical padding
-       + compensating negative margins so tall/descender glyphs & '!' never clip */
       .greeting-btn {
         position: relative;
-        display: inline-block;
+        display: inline-flex;
+        align-items: baseline;
+        color: var(--greeting-color, #2dd4bf);
+        font: inherit;
+        letter-spacing: inherit;
+        padding: 0;
+        margin: 0;
         overflow: hidden;
         vertical-align: baseline;
-        text-align: left;
-        line-height: 1.42;
-        padding-top: 0.16em;
-        padding-bottom: 0.24em;
-        margin-top: -0.16em;
-        margin-bottom: -0.24em;
-        color: var(--greeting-color, #34d399);
-        border-bottom: 1.5px dotted currentColor;
         transition:
           width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
           color 0.2s ease;
       }
 
+      .greeting-btn:focus-visible {
+        outline: 2px solid var(--greeting-color, var(--accent));
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+
       .greeting-word {
         display: inline-block;
         white-space: nowrap;
-        line-height: 1.42;
-        will-change: transform, opacity;
-        transform: translateY(0);
         opacity: 1;
+        transform: translateY(0);
         transition:
-          transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.22s ease;
+          opacity 0.2s ease,
+          transform 0.2s ease;
       }
 
       .greeting-word.is-outgoing {
         opacity: 0;
-        transform: translateY(-32%);
-        transition:
-          transform 0.18s cubic-bezier(0.4, 0, 1, 1),
-          opacity 0.18s ease;
+        transform: translateY(-6px);
       }
 
       .greeting-word.is-pre-enter {
         opacity: 0;
-        transform: translateY(32%);
+        transform: translateY(6px);
         transition: none;
       }
 
       .greeting-word.is-incoming {
         opacity: 1;
         transform: translateY(0);
-        transition:
-          transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.22s ease;
       }
 
-      /* Hidden measurer matching exact hero headline typography */
       .greeting-measurer {
         position: fixed;
         top: -9999px;
@@ -346,104 +274,83 @@
         pointer-events: none;
         white-space: nowrap;
         font-family: var(--font-sans);
-        font-size: clamp(1.95rem, 4.6vw, 2.55rem);
-        font-weight: 600;
+        font-size: clamp(1.75rem, 4vw, 2.35rem);
+        font-weight: 700;
         letter-spacing: -0.03em;
-        line-height: 1.42;
       }
 
-      .hero-name {
-        white-space: nowrap;
-      }
-
-      .hero-bio {
-        font-size: 1.02rem;
-        line-height: 1.75;
-        color: var(--text-secondary);
-        max-width: 660px;
+      .hero-role {
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        color: var(--text-muted);
         margin-bottom: 22px;
       }
 
-      .say-hello-trigger {
-        color: #ffffff;
-        font-weight: 700;
-        font-size: 1.1em;
-        background: none;
-        border: none;
-        border-bottom: none;
-        padding: 0;
-        font-family: inherit;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: baseline;
-        text-decoration: none;
-        transition:
-          opacity 0.18s ease,
-          transform 0.18s ease;
+      .hero-bio {
+        font-size: 0.97rem;
+        line-height: 1.75;
+        color: var(--text-secondary);
+        max-width: 65ch;
+        margin-bottom: 24px;
       }
 
-      .say-hello-trigger:hover {
-        color: #ffffff;
-        opacity: 0.9;
+      /* Interactive "Say hello!" trigger — underline-free, bold crisp white/dark */
+      .say-hello-trigger {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 5px;
+        color: var(--say-hello-color);
+        font-weight: 700;
+        font-size: 1.1em;
+        line-height: inherit;
         text-decoration: none;
-        transform: translateY(-1px);
+        border: none;
+        background: transparent;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+      }
+
+      .say-hello-trigger:hover,
+      .say-hello-trigger:focus,
+      .say-hello-trigger:focus-visible {
+        text-decoration: none;
+        outline: none;
       }
 
       .say-hello-trigger:focus-visible {
-        text-decoration: none;
-      }
-
-      html[data-theme="light"] .say-hello-trigger {
-        color: #111114;
-      }
-
-      html[data-theme="light"] .say-hello-trigger:hover {
-        color: #111114;
+        outline: 2px solid var(--border-strong);
+        outline-offset: 3px;
+        border-radius: 4px;
       }
 
       .wave-hand {
         display: inline-block;
-        overflow: hidden;
-        vertical-align: -0.05em;
-        max-width: 0;
-        opacity: 0;
-        margin-left: 0;
         transform-origin: 70% 70%;
-        white-space: nowrap;
-        transition:
-          max-width 0.25s ease,
-          opacity 0.25s ease,
-          margin-left 0.25s ease;
       }
 
       .wave-hand.is-waving {
-        max-width: 1.5em;
-        opacity: 1;
-        margin-left: 0.25em;
-        animation: wave-hand 1.6s ease-in-out 1;
+        animation: wave-anim 0.8s ease-in-out 2;
       }
 
-      @keyframes wave-hand {
+      @keyframes wave-anim {
         0% {
           transform: rotate(0deg);
         }
         15% {
-          transform: rotate(18deg);
-        }
-        30% {
-          transform: rotate(-12deg);
-        }
-        45% {
           transform: rotate(16deg);
         }
-        60% {
+        30% {
           transform: rotate(-10deg);
         }
-        75% {
-          transform: rotate(12deg);
+        45% {
+          transform: rotate(14deg);
         }
-        90% {
-          transform: rotate(-4deg);
+        60% {
+          transform: rotate(-6deg);
+        }
+        75% {
+          transform: rotate(10deg);
         }
         100% {
           transform: rotate(0deg);
@@ -451,41 +358,45 @@
       }
 
       .status-line {
-        display: flex;
-        align-items: flex-start;
+        display: inline-flex;
+        align-items: center;
         gap: 10px;
-        font-size: 0.9rem;
+        font-size: 0.84rem;
         color: var(--text-secondary);
-        line-height: 1.55;
+        padding: 8px 14px;
+        border-radius: 8px;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
       }
 
       .status-dot-wrap {
         position: relative;
-        width: 10px;
-        height: 10px;
-        margin-top: 6px;
+        width: 8px;
+        height: 8px;
         flex-shrink: 0;
+      }
+
+      .status-dot-core {
+        position: absolute;
+        inset: 0;
+        border-radius: 999px;
+        background-color: var(--status-green);
       }
 
       .status-dot-ping {
         position: absolute;
-        inset: 0;
-        border-radius: 50%;
-        background-color: var(--live-dot);
-        opacity: 0.65;
-        animation: statusPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        inset: -3px;
+        border-radius: 999px;
+        background-color: var(--status-green);
+        opacity: 0.45;
+        animation: status-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
       }
 
-      .status-dot-core {
-        position: relative;
-        display: block;
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background-color: var(--live-dot);
-      }
-
-      @keyframes statusPing {
+      @keyframes status-ping {
+        0% {
+          transform: scale(0.8);
+          opacity: 0.55;
+        }
         75%,
         100% {
           transform: scale(2.1);
@@ -499,49 +410,73 @@
       }
 
       /* ==========================================================================
-       6. /experience & Expandable Rows
+       5. Editorial Sections & Hairline Row Lists
        ========================================================================== */
+      .section {
+        padding-top: 56px;
+        margin-top: 56px;
+        border-top: 1px solid var(--border);
+        scroll-margin-top: 72px;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .section-heading {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        letter-spacing: 0.01em;
+      }
+
       .action-link {
         font-family: var(--font-mono);
         font-size: 0.78rem;
         color: var(--text-secondary);
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 10px;
-        border-radius: var(--radius-sm);
+        padding: 5px 10px;
+        border-radius: 6px;
         border: 1px solid var(--border);
         background-color: var(--surface);
         transition:
-          color 0.18s ease,
-          border-color 0.18s ease,
-          background-color 0.18s ease;
+          border-color 0.16s ease,
+          color 0.16s ease,
+          background-color 0.16s ease;
       }
 
       .action-link:hover {
         color: var(--text-primary);
         border-color: var(--border-strong);
+        background-color: var(--surface-hover);
       }
 
       .row-list {
+        display: flex;
+        flex-direction: column;
         border-top: 1px solid var(--border);
       }
 
+      /* ==========================================================================
+       6. /experience Expandable CSS Grid Accordions & Nested Projects
+       ========================================================================== */
       .exp-item {
         border-bottom: 1px solid var(--border);
       }
 
       .exp-trigger {
         width: 100%;
+        padding: 18px 8px;
         display: flex;
-        align-items: baseline;
+        align-items: center;
         justify-content: space-between;
         gap: 16px;
-        padding: 16px 8px;
-        margin: 0 -8px;
-        width: calc(100% + 16px);
-        border-radius: var(--radius-sm);
         text-align: left;
+        border-radius: 6px;
         transition: background-color 0.16s ease;
       }
 
@@ -549,36 +484,20 @@
         background-color: var(--surface-hover);
       }
 
-      .exp-static {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 16px 0;
-      }
-
       .exp-left {
         display: flex;
         flex-direction: column;
-        gap: 3px;
-        min-width: 0;
-      }
-
-      .exp-title-row {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
+        gap: 2px;
       }
 
       .exp-company {
-        font-size: 0.96rem;
-        font-weight: 500;
+        font-size: 0.95rem;
+        font-weight: 600;
         color: var(--text-primary);
       }
 
       .exp-role {
-        font-size: 0.87rem;
+        font-size: 0.84rem;
         color: var(--text-secondary);
       }
 
@@ -586,55 +505,58 @@
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        flex-shrink: 0;
         font-family: var(--font-mono);
         font-size: 0.78rem;
         color: var(--text-muted);
-        white-space: nowrap;
-      }
-
-      .exp-badge-current {
-        color: var(--live-dot);
-      }
-
-      .exp-chevron {
-        width: 14px;
-        height: 14px;
-        color: var(--text-muted);
-        transition:
-          transform 0.2s ease,
-          color 0.18s ease;
         flex-shrink: 0;
       }
 
-      .exp-item.is-open .exp-chevron {
-        transform: rotate(180deg);
-        color: var(--text-primary);
+      .exp-badge-current {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--status-green);
+        background-color: rgba(34, 197, 94, 0.1);
+        border: 1px solid rgba(34, 197, 94, 0.25);
+        padding: 2px 8px;
+        border-radius: 999px;
       }
 
-      .exp-details {
+      .exp-chevron,
+      .nested-chevron {
+        width: 16px;
+        height: 16px;
+        color: var(--text-muted);
+        transition: transform 0.24s ease;
+        flex-shrink: 0;
+      }
+
+      .exp-item.is-open > .exp-trigger .exp-chevron,
+      .nested-item.is-open > .nested-trigger .nested-chevron {
+        transform: rotate(180deg);
+      }
+
+      .exp-details,
+      .nested-details {
         display: grid;
         grid-template-rows: 0fr;
-        transition:
-          grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.22s ease;
-        opacity: 0;
+        transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      .exp-item.is-open > .exp-details {
+      .exp-item.is-open > .exp-details,
+      .nested-item.is-open > .nested-details {
         grid-template-rows: 1fr;
-        opacity: 1;
       }
 
-      .exp-details-inner {
+      .exp-details-inner,
+      .nested-details-inner {
         overflow: hidden;
       }
 
       .exp-details-content {
-        padding: 0 0 20px 0;
-        font-size: 0.89rem;
-        line-height: 1.68;
+        padding: 2px 8px 20px;
+        font-size: 0.88rem;
         color: var(--text-secondary);
+        line-height: 1.7;
       }
 
       .exp-meta-line {
@@ -644,38 +566,39 @@
         margin-bottom: 10px;
       }
 
+      .exp-bullets {
+        list-style: disc;
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
       .nested-projects-header {
         font-family: var(--font-mono);
-        font-size: 0.72rem;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
+        font-size: 0.74rem;
         color: var(--text-muted);
-        margin: 14px 0 8px 0;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin: 14px 0 8px;
       }
 
       .nested-projects {
-        border-left: 2px solid var(--accent-soft);
-        padding-left: 14px;
-        margin-left: 2px;
-        display: flex;
-        flex-direction: column;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background-color: var(--surface);
+        overflow: hidden;
       }
 
-      .nested-item {
-        border-bottom: 1px solid var(--border);
-      }
-
-      .nested-item:last-child {
-        border-bottom: none;
+      .nested-item + .nested-item {
+        border-top: 1px solid var(--border);
       }
 
       .nested-trigger {
-        width: calc(100% + 12px);
-        margin: 0 -6px;
-        padding: 11px 6px;
-        border-radius: var(--radius-sm);
+        width: 100%;
+        padding: 13px 14px;
         display: flex;
-        align-items: baseline;
+        align-items: center;
         justify-content: space-between;
         gap: 12px;
         text-align: left;
@@ -687,7 +610,7 @@
       }
 
       .nested-title {
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         font-weight: 500;
         color: var(--text-primary);
       }
@@ -696,76 +619,44 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        flex-shrink: 0;
         font-family: var(--font-mono);
         font-size: 0.74rem;
         color: var(--text-muted);
-        white-space: nowrap;
-      }
-
-      .nested-chevron {
-        width: 13px;
-        height: 13px;
-        color: var(--text-muted);
-        transition:
-          transform 0.2s ease,
-          color 0.18s ease;
         flex-shrink: 0;
       }
 
-      .nested-item.is-open > .nested-trigger .nested-chevron {
-        transform: rotate(180deg);
-        color: var(--accent);
-      }
-
-      .nested-details {
-        display: grid;
-        grid-template-rows: 0fr;
-        transition:
-          grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.2s ease;
-        opacity: 0;
-      }
-
-      .nested-item.is-open > .nested-details {
-        grid-template-rows: 1fr;
-        opacity: 1;
-      }
-
-      .nested-details-inner {
-        overflow: hidden;
-      }
-
       .nested-details-content {
-        padding: 2px 0 14px 0;
-        font-size: 0.85rem;
-        line-height: 1.65;
+        padding: 0 14px 16px;
+        font-size: 0.84rem;
         color: var(--text-secondary);
+        line-height: 1.65;
       }
 
       .project-tags {
         display: flex;
         flex-wrap: wrap;
         gap: 6px;
-        margin-top: 10px;
+        margin-top: 12px;
       }
 
       .project-tag {
         font-family: var(--font-mono);
-        font-size: 0.71rem;
+        font-size: 0.72rem;
         color: var(--text-secondary);
-        background-color: var(--pill-bg);
-        border: 1px solid var(--pill-border);
-        padding: 2px 8px;
-        border-radius: 4px;
+        background-color: var(--tag-bg);
+        border: 1px solid var(--tag-border);
+        padding: 3px 8px;
+        border-radius: 6px;
       }
 
+      /* Education Sub-Block */
       .edu-block {
-        margin-top: 24px;
-        padding-top: 18px;
+        margin-top: 22px;
+        padding: 16px 8px;
         border-top: 1px dashed var(--border);
+        border-bottom: 1px solid var(--border);
         display: flex;
-        align-items: baseline;
+        align-items: flex-start;
         justify-content: space-between;
         gap: 16px;
       }
@@ -782,62 +673,36 @@
       /* ==========================================================================
        7. /certifications & /contact Rows
        ========================================================================== */
-      .simple-row {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 15px 0;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .row-main {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        min-width: 0;
-      }
-
-      .row-title {
-        font-size: 0.94rem;
-        font-weight: 500;
-        color: var(--text-primary);
-      }
-
-      .row-sub {
-        font-size: 0.84rem;
-        color: var(--text-secondary);
-      }
-
-      .row-meta {
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        color: var(--text-muted);
-        flex-shrink: 0;
-        text-align: right;
-      }
-
       .cert-row {
         display: flex;
-        align-items: baseline;
+        align-items: center;
         justify-content: space-between;
         gap: 16px;
-        padding: 15px 10px;
-        margin: 0 -10px;
-        width: calc(100% + 20px);
+        padding: 16px 10px;
         border-bottom: 1px solid var(--border);
-        border-radius: var(--radius-sm);
-        transition:
-          background-color 0.16s ease,
-          border-color 0.16s ease;
+        border-radius: 6px;
+        transition: background-color 0.16s ease;
       }
 
       .cert-row:hover {
         background-color: var(--surface-hover);
       }
 
-      .cert-row:hover .row-meta {
+      .row-main {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .row-title {
+        font-size: 0.92rem;
+        font-weight: 500;
         color: var(--text-primary);
+      }
+
+      .row-sub {
+        font-size: 0.82rem;
+        color: var(--text-muted);
       }
 
       .cert-meta-wrap {
@@ -847,54 +712,77 @@
         flex-shrink: 0;
       }
 
+      .row-meta {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        text-align: right;
+        transition: color 0.16s ease;
+      }
+
       .cert-ext-arrow {
         font-family: var(--font-mono);
-        font-size: 0.82rem;
+        font-size: 0.85rem;
         color: var(--text-muted);
         display: inline-block;
         transition:
-          transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.18s ease,
           color 0.18s ease;
       }
 
+      .cert-row:hover .row-meta,
       .cert-row:hover .cert-ext-arrow {
-        color: var(--accent);
+        color: var(--text-primary);
+      }
+
+      .cert-row:hover .cert-ext-arrow {
         transform: translate(2px, -2px);
       }
 
+      .simple-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 15px 8px;
+        border-bottom: 1px solid var(--border);
+      }
+
       .contact-label {
-        font-size: 0.9rem;
-        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--text-muted);
       }
 
       .contact-value {
-        font-family: var(--font-mono);
-        font-size: 0.84rem;
-        color: var(--text-primary);
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        transition: color 0.18s ease;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text-primary);
+        transition: opacity 0.16s ease;
       }
 
       a.contact-value:hover,
       button.contact-value:hover {
-        color: var(--accent);
+        opacity: 0.78;
       }
 
       .copied-pill {
         font-family: var(--font-mono);
         font-size: 0.72rem;
-        padding: 2px 7px;
+        color: var(--status-green);
+        background-color: rgba(34, 197, 94, 0.12);
+        border: 1px solid rgba(34, 197, 94, 0.25);
+        padding: 2px 8px;
         border-radius: 999px;
-        background-color: var(--accent-soft);
-        color: var(--accent);
         opacity: 0;
         transform: translateY(2px);
+        pointer-events: none;
         transition:
           opacity 0.18s ease,
           transform 0.18s ease;
-        pointer-events: none;
       }
 
       .copied-pill.is-visible {
@@ -903,47 +791,105 @@
       }
 
       /* ==========================================================================
-       8. /tools Grouped Pills
+       8. /tools Grouped Pill Badges with Inline SVG Brand Icons
        ========================================================================== */
       .tools-groups {
         display: flex;
         flex-direction: column;
-        gap: 22px;
+        gap: 26px;
       }
 
       .tools-group {
         display: grid;
         grid-template-columns: 185px 1fr;
         gap: 12px 20px;
-        align-items: baseline;
+        align-items: start;
       }
 
       .tools-cat {
         font-family: var(--font-mono);
         font-size: 0.78rem;
         color: var(--text-muted);
+        padding-top: 9px;
       }
 
       .tools-list {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 10px;
       }
 
       .tool-pill {
-        font-size: 0.82rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px 8px 11px;
+        font-size: 0.84rem;
+        font-weight: 500;
+        line-height: 1;
+        white-space: nowrap;
         color: var(--text-primary);
-        background-color: var(--pill-bg);
-        border: 1px solid var(--pill-border);
-        padding: 5px 11px;
-        border-radius: var(--radius-sm);
+        background-color: var(--surface);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
         transition:
           border-color 0.18s ease,
-          background-color 0.18s ease;
+          background-color 0.18s ease,
+          transform 0.18s ease;
+      }
+
+      html[data-theme="light"] .tool-pill {
+        border-color: rgba(0, 0, 0, 0.12);
       }
 
       .tool-pill:hover {
-        border-color: var(--border-strong);
+        border-color: rgba(255, 255, 255, 0.28);
+        background-color: var(--surface-hover);
+        transform: translateY(-1px);
+      }
+
+      html[data-theme="light"] .tool-pill:hover {
+        border-color: rgba(0, 0, 0, 0.28);
+      }
+
+      .tool-icon {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .tool-icon svg {
+        width: 18px;
+        height: 18px;
+        display: block;
+      }
+
+      /* Theme-aware contrast for lighter brand icons */
+      .icon-d365-fo {
+        color: #7dd3fc;
+      }
+
+      html[data-theme="light"] .icon-d365-fo {
+        color: #0284c7;
+      }
+
+      .icon-xrmtoolbox {
+        color: #fbbf24;
+      }
+
+      html[data-theme="light"] .icon-xrmtoolbox {
+        color: #d97706;
+      }
+
+      .icon-sql {
+        color: #ffda44;
+      }
+
+      html[data-theme="light"] .icon-sql {
+        color: #ca8a04;
       }
 
       /* ==========================================================================
@@ -965,6 +911,20 @@
         flex-wrap: wrap;
       }
 
+      .location-with-icon {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .charminar-icon {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        display: inline-block;
+        vertical-align: middle;
+      }
+
       /* ==========================================================================
        10. Responsive & Accessibility
        ========================================================================== */
@@ -984,7 +944,6 @@
         }
 
         .exp-trigger,
-        .exp-static,
         .nested-trigger,
         .edu-block,
         .simple-row,
@@ -1000,15 +959,16 @@
 
         .tools-group {
           grid-template-columns: 1fr;
-          gap: 8px;
+          gap: 10px;
+        }
+
+        .tools-cat {
+          padding-top: 0;
         }
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .status-dot-ping {
-          animation: none;
-        }
-
+        .status-dot-ping,
         .wave-hand.is-waving {
           animation: none;
         }
@@ -1093,11 +1053,11 @@
             id="greeting-btn"
             type="button"
             class="greeting-btn"
-            title="Portuguese — Click to cycle greeting"
-            aria-label="Greeting: Olá! Click to cycle languages"
+            title="Telugu — Click to cycle greeting"
+            aria-label="Telugu greeting: నమస్కారం! Click to cycle languages"
           >
             <span id="greeting-word" class="greeting-word" aria-live="polite"
-              >Olá!</span
+              >నమస్కారం!</span
             >
           </button>
           <span class="hero-name">I'm Sai Anumolu</span>
@@ -1110,10 +1070,15 @@
           aria-hidden="true"
         ></span>
 
+        <p class="hero-role">
+          Microsoft Dynamics 365 &amp; Power Platform Developer · Hyderabad,
+          India
+        </p>
+
         <p class="hero-bio">
           I work with Microsoft Dynamics, turning complex business processes
           into systems that just work. From building apps, plugins, and
-          automations in CRM to working with ERP in Finance & Operations, I
+          automations in CRM to working with ERP in Finance &amp; Operations, I
           enjoy exploring how technology solves real-world problems. Outside
           work, I’m usually messing around with new tech, writing code, or
           getting carried away with something interesting.
@@ -1168,7 +1133,7 @@
                 <span class="exp-role">Executive Software Engineering</span>
               </div>
               <div class="exp-right">
-                <span class="exp-badge-current">Current</span>
+                <span class="exp-badge-current">Present</span>
                 <svg
                   class="exp-chevron"
                   viewBox="0 0 24 24"
@@ -1187,11 +1152,21 @@
               <div class="exp-details-inner">
                 <div class="exp-details-content">
                   <div class="exp-meta-line">
-                    Full-time · On-site · Hyderabad, Telangana, India
+                    Full-time · On-site · Hyderabad, India
                   </div>
-                  Building and supporting enterprise software engineering
-                  initiatives across Microsoft Dynamics 365 CRM, Power Platform,
-                  and D365 Finance &amp; Operations (F&amp;O) / ERP.
+                  <ul class="exp-bullets">
+                    <li>
+                      Building and supporting enterprise software engineering
+                      initiatives across Microsoft Dynamics 365 CRM, Power
+                      Platform, and Dynamics 365 Finance &amp; Operations
+                      (F&amp;O) / ERP.
+                    </li>
+                    <li>
+                      Streamlining internal business workflows, automations, and
+                      cross-system integrations for retail and enterprise
+                      operations.
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -1224,7 +1199,7 @@
               <div class="exp-details-inner">
                 <div class="exp-details-content">
                   <div class="exp-meta-line">
-                    Full-time · Remote · Chennai, Tamil Nadu, India
+                    Full-time · Remote · Chennai, India
                   </div>
                   <div class="nested-projects-header">Client Projects (3)</div>
 
@@ -1277,7 +1252,7 @@
                               <span class="project-tag">JavaScript</span>
                               <span class="project-tag">C#</span>
                               <span class="project-tag">Plugins</span>
-                              <span class="project-tag">XRM Toolbox</span>
+                              <span class="project-tag">XrmToolBox</span>
                             </div>
                           </div>
                         </div>
@@ -1316,7 +1291,7 @@
                             tracking, notifications, and reviews using CRM
                             customizations, plugins, JavaScript, workflows,
                             Azure Functions, Canvas Apps, Power Automate,
-                            security roles, SQL, and XRM Toolbox; also created
+                            security roles, SQL, and XrmToolBox; also created
                             functional design docs, user guides, and unit test
                             cases.
                             <div class="project-tags">
@@ -1328,7 +1303,7 @@
                               <span class="project-tag">Canvas Apps</span>
                               <span class="project-tag">Power Automate</span>
                               <span class="project-tag">SQL</span>
-                              <span class="project-tag">XRM Toolbox</span>
+                              <span class="project-tag">XrmToolBox</span>
                             </div>
                           </div>
                         </div>
@@ -1387,17 +1362,19 @@
           </article>
         </div>
 
-        <!-- Education Sub-Row -->
+        <!-- Education Sub-Block -->
         <div class="edu-block">
           <div class="exp-left">
             <span class="edu-label">Education</span>
             <span class="exp-company"
-              >Malla Reddy (MR) Deemed to be University</span
+              >Malla Reddy Engineering College (MREC)</span
             >
-            <span class="exp-role">Bachelor of Technology (BTech)</span>
+            <span class="exp-role"
+              >BTech in Computer Science and Engineering</span
+            >
           </div>
           <div class="exp-right">
-            <span>Nov 2020 – May 2024</span>
+            <span>May 2024</span>
           </div>
         </div>
       </section>
@@ -1426,7 +1403,7 @@
               <span class="row-title"
                 >PL-900: Microsoft Power Platform Fundamentals</span
               >
-              <span class="row-sub">GTechLearn</span>
+              <span class="row-sub">Microsoft</span>
             </div>
             <span class="cert-meta-wrap">
               <span class="row-meta">Credential ID: GTL-14746-G6Z2</span>
@@ -1445,7 +1422,7 @@
               <span class="row-title"
                 >MB-910: Microsoft Dynamics 365 Fundamentals (CRM)</span
               >
-              <span class="row-sub">GTechLearn</span>
+              <span class="row-sub">Microsoft</span>
             </div>
             <span class="cert-meta-wrap">
               <span class="row-meta">Credential ID: GTL-14748-H5W6</span>
@@ -1504,30 +1481,298 @@
           <div class="tools-group">
             <div class="tools-cat">Platforms &amp; ERP</div>
             <div class="tools-list">
-              <span class="tool-pill">Microsoft Dynamics 365 CRM</span>
-              <span class="tool-pill"
-                >D365 Finance &amp; Operations (F&amp;O)</span
-              >
-              <span class="tool-pill"
-                >Power Apps (Model-driven &amp; Canvas)</span
-              >
-              <span class="tool-pill">Power Automate</span>
-              <span class="tool-pill">Microsoft Power Pages</span>
-              <span class="tool-pill">Microsoft Copilot Studio</span>
+              <span class="tool-pill">
+                <span class="tool-icon" style="color: #3b9cf5">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M15.805 11.322v4.889a2.54 2.54 0 0 1-1.643 2.374l-1.732.652a.507.507 0 0 1-.686-.475v-5.956l-3.392 1.239a1.015 1.015 0 0 0-.664.953v7.986c0 .705.7 1.195 1.363.953l10.161-3.713a2.535 2.535 0 0 0 1.666-2.382V7.696a2.54 2.54 0 0 1-1.666 2.381zm0-.532V9.323a2.54 2.54 0 0 0-1.645-2.375l-1.728-.65a.508.508 0 0 0-.686.475v4.59c0 .701-.695 1.191-1.355.956L3.795 9.963a1.015 1.015 0 0 1-.674-.956V1.015c0-.701.695-1.191 1.356-.955l14.718 5.256A2.54 2.54 0 0 1 20.83 7.21c-.136.861-1.05 2.128-1.79 2.398z"
+                    />
+                  </svg>
+                </span>
+                Dynamics 365 CRM
+              </span>
+              <span class="tool-pill">
+                <span class="tool-icon icon-d365-fo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M15.805 11.322v4.889a2.54 2.54 0 0 1-1.643 2.374l-1.732.652a.507.507 0 0 1-.686-.475v-5.956l-3.392 1.239a1.015 1.015 0 0 0-.664.953v7.986c0 .705.7 1.195 1.363.953l10.161-3.713a2.535 2.535 0 0 0 1.666-2.382V7.696a2.54 2.54 0 0 1-1.666 2.381zm0-.532V9.323a2.54 2.54 0 0 0-1.645-2.375l-1.728-.65a.508.508 0 0 0-.686.475v4.59c0 .701-.695 1.191-1.355.956L3.795 9.963a1.015 1.015 0 0 1-.674-.956V1.015c0-.701.695-1.191 1.356-.955l14.718 5.256A2.54 2.54 0 0 1 20.83 7.21c-.136.861-1.05 2.128-1.79 2.398z"
+                    />
+                  </svg>
+                </span>
+                Dynamics 365 F&amp;O
+              </span>
+              <span class="tool-pill">
+                <span class="tool-icon" style="color: #d16fd9">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="m19.012 18.027l-4.751 5.183a1 1 0 0 1-1.477 0l-4.148-4.525a1.003 1.003 0 0 1 0-1.353l4.266-4.655a1.006 1.006 0 0 0 0-1.354L8.636 6.668c-.35-.38-.35-.972 0-1.353L12.784.79a1.003 1.003 0 0 1 1.477 0l4.751 5.183c-.414.004-.809.18-1.088.486l-3.84 4.188a2.01 2.01 0 0 0 0 2.706l3.84 4.188c.293.32.69.482 1.088.486m-7.613 4.411l-.627.716a1 1 0 0 1-1.507 0L.371 12.989a1.5 1.5 0 0 1 0-1.978L9.265.846a1 1 0 0 1 1.507 0l.627.716l-3.131 3.416a1.503 1.503 0 0 0 0 2.028l4.266 4.655a.506.506 0 0 1 0 .678l-4.266 4.655a1.503 1.503 0 0 0 0 2.028zm8.357-5.222a1.005 1.005 0 0 1-1.464-.013l-3.839-4.188a1.51 1.51 0 0 1 0-2.03l3.839-4.188a1.004 1.004 0 0 1 1.464-.013l3.85 4.201a1.505 1.505 0 0 1 0 2.03z"
+                    />
+                  </svg>
+                </span>
+                Power Apps
+              </span>
+              <span class="tool-pill">
+                <span class="tool-icon" style="color: #4d94ff">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="m20.079 7.235l3.666 4.097c.34.38.34.956 0 1.336l-7.63 8.528c-.19.213-.462.334-.748.334H7.289zM6.789 21.53H1.005c-.867 0-1.326-1.025-.748-1.671L15.748 2.545c.139.057.265.145.367.259l3.631 4.058l-.039.039L6.916 21.197a.5.5 0 0 0-.127.333m8.356-19.06l-8.192 9.155L.257 4.141c-.578-.646-.119-1.671.748-1.671z"
+                    />
+                  </svg>
+                </span>
+                Power Automate
+              </span>
+              <span class="tool-pill">
+                <span class="tool-icon" style="color: #42b883">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2"
+                    />
+                  </svg>
+                </span>
+                Power Pages
+              </span>
+              <span class="tool-pill">
+                <span class="tool-icon" style="color: #32b8a6">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M18.365 10.283q.069.05.132.105q.003-.066.003-.133V5.75a2.25 2.25 0 0 0-2.25-2.25h-3.5v-.75l-.006-.101A.75.75 0 0 0 12 2l-.102.007a.75.75 0 0 0-.648.743l-.001.75h-3.5A2.25 2.25 0 0 0 5.5 5.75v4.505a2.25 2.25 0 0 0 2.25 2.25h7.784l.02-.053l.008-.026l.45-1.384l.005-.012a1.544 1.544 0 0 1 2.348-.747M9.75 6.5a1.25 1.25 0 1 1 0 2.499a1.25 1.25 0 0 1 0-2.499m4.492 0a1.25 1.25 0 1 1 0 2.499a1.25 1.25 0 0 1 0-2.499m-1.2 7.537l.113-.037H6.254a2.25 2.25 0 0 0-2.25 2.25v.907a3.75 3.75 0 0 0 1.305 2.844c1.563 1.343 3.802 2 6.691 2c2.076 0 3.817-.339 5.213-1.028a1.55 1.55 0 0 1-1.169-1.003l-.004-.012l-.45-1.385v-.001a1.84 1.84 0 0 0-.444-.72l-.359-.262l-.359-.183l-1.385-.45l-.012-.005a1.545 1.545 0 0 1 0-2.911zm2.812 3.109a2.8 2.8 0 0 1 .685 1.114l.448 1.377a.544.544 0 0 0 1.027 0l.447-1.377a2.83 2.83 0 0 1 1.798-1.796l1.378-.448a.545.545 0 0 0 0-1.025l-.027-.007l-1.378-.448a2.84 2.84 0 0 1-1.798-1.796l-.448-1.377a.544.544 0 0 0-1.026 0l-.448 1.377l-.012.034a2.84 2.84 0 0 1-1.759 1.762l-1.377.448a.545.545 0 0 0 0 1.025l1.377.448c.42.14.801.376 1.113.689m7.164 3.819l.765.248l.016.004a.302.302 0 0 1 0 .57l-.766.248a1.58 1.58 0 0 0-.999.999l-.248.764a.302.302 0 0 1-.57 0l-.25-.764a1.58 1.58 0 0 0-.998-1.002l-.766-.249a.302.302 0 0 1 0-.57l.766-.248a1.58 1.58 0 0 0 .983-.998l.249-.765a.302.302 0 0 1 .57 0l.249.764a1.58 1.58 0 0 0 .999.999"
+                    />
+                  </svg>
+                </span>
+                Copilot Studio
+              </span>
+              <span class="tool-pill">
+                <span class="tool-icon" style="color: #60a5fa">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.59 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4m6 14c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23zm0-4.55c-1.3.95-3.58 1.55-6 1.55s-4.7-.6-6-1.55V9.64c1.47.83 3.61 1.36 6 1.36s4.53-.53 6-1.36zM12 9C8.13 9 6 7.5 6 7s2.13-2 6-2s6 1.5 6 2s-2.13 2-6 2"
+                    />
+                  </svg>
+                </span>
+                Dataverse
+              </span>
+              <span class="tool-pill">
+                <span class="tool-icon icon-xrmtoolbox">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M20 8h-3V6c0-1.1-.9-2-2-2H9c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v10h20V10c0-1.1-.9-2-2-2M9 6h6v2H9zm11 12H4v-3h2v1h2v-1h8v1h2v-1h2zm-2-5v-1h-2v1H8v-1H6v1H4v-3h16v3z"
+                    />
+                  </svg>
+                </span>
+                XrmToolBox
+              </span>
             </div>
           </div>
 
           <div class="tools-group">
-            <div class="tools-cat">Development &amp; Automation</div>
+            <div class="tools-cat">Development &amp; Cloud</div>
             <div class="tools-list">
-              <span class="tool-pill">C#</span>
-              <span class="tool-pill">Plugins</span>
-              <span class="tool-pill">JavaScript</span>
-              <span class="tool-pill">Azure Functions</span>
-              <span class="tool-pill">SQL</span>
-              <span class="tool-pill">HTML</span>
-              <span class="tool-pill">CSS</span>
-              <span class="tool-pill">XRM Toolbox</span>
+              <span class="tool-pill">
+                <span class="tool-icon">
+                  <svg
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 128 128"
+                  >
+                    <path
+                      fill="#9B4F96"
+                      d="M115.4 30.7L67.1 2.9c-.8-.5-1.9-.7-3.1-.7-1.2 0-2.3.3-3.1.7l-48 27.9c-1.7 1-2.9 3.5-2.9 5.4v55.7c0 1.1.2 2.4 1 3.5l106.8-62c-.6-1.2-1.5-2.1-2.4-2.7z"
+                    />
+                    <path
+                      fill="#68217A"
+                      d="M10.7 95.3c.5.8 1.2 1.5 1.9 1.9l48.2 27.9c.8.5 1.9.7 3.1.7 1.2 0 2.3-.3 3.1-.7l48-27.9c1.7-1 2.9-3.5 2.9-5.4V36.1c0-.9-.1-1.9-.6-2.8l-106.6 62z"
+                    />
+                    <path
+                      fill="#fff"
+                      d="M85.3 76.1C81.1 83.5 73.1 88.5 64 88.5c-13.5 0-24.5-11-24.5-24.5s11-24.5 24.5-24.5c9.1 0 17.1 5 21.3 12.5l13-7.5c-6.8-11.9-19.6-20-34.3-20-21.8 0-39.5 17.7-39.5 39.5s17.7 39.5 39.5 39.5c14.6 0 27.4-8 34.2-19.8l-12.9-7.6zM97 66.2l.9-4.3h-4.2v-4.7h5.1L100 51h4.9l-1.2 6.1h3.8l1.2-6.1h4.8l-1.2 6.1h2.4v4.7h-3.3l-.9 4.3h4.2v4.7h-5.1l-1.2 6h-4.9l1.2-6h-3.8l-1.2 6h-4.8l1.2-6h-2.4v-4.7H97zm4.8 0h3.8l.9-4.3h-3.8l-.9 4.3z"
+                    />
+                  </svg>
+                </span>
+                C#
+              </span>
+              <span class="tool-pill">
+                <span class="tool-icon">
+                  <svg
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 128 128"
+                  >
+                    <path
+                      fill="#F0DB4F"
+                      d="M1.408 1.408h125.184v125.185H1.408z"
+                    />
+                    <path
+                      fill="#323330"
+                      d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149-1.713 3.558-6.152 3.117-8.175 2.427-2.059-1.012-3.106-2.451-4.319-4.485-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901 4.462 2.678 10.459 3.499 16.731 2.059 4.082-1.189 7.604-3.652 9.448-7.401 2.666-4.915 2.094-10.864 2.07-17.444.06-10.735.001-21.468.001-32.237z"
+                    />
+                  </svg>
+                </span>
+                JavaScript
+              </span>
+              <span class="tool-pill">
+                <span class="tool-icon">
+                  <svg
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 128 128"
+                  >
+                    <linearGradient
+                      id="python-original-a"
+                      gradientUnits="userSpaceOnUse"
+                      x1="70.252"
+                      y1="1237.476"
+                      x2="170.659"
+                      y2="1151.089"
+                      gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"
+                    >
+                      <stop offset="0" stop-color="#5A9FD4" />
+                      <stop offset="1" stop-color="#306998" />
+                    </linearGradient>
+                    <linearGradient
+                      id="python-original-b"
+                      gradientUnits="userSpaceOnUse"
+                      x1="209.474"
+                      y1="1098.811"
+                      x2="173.62"
+                      y2="1149.537"
+                      gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"
+                    >
+                      <stop offset="0" stop-color="#FFD43B" />
+                      <stop offset="1" stop-color="#FFE873" />
+                    </linearGradient>
+                    <path
+                      fill="url(#python-original-a)"
+                      d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z"
+                      transform="translate(0 10.26)"
+                    />
+                    <path
+                      fill="url(#python-original-b)"
+                      d="M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z"
+                      transform="translate(0 10.26)"
+                    />
+                    <radialGradient
+                      id="python-original-c"
+                      cx="1825.678"
+                      cy="444.45"
+                      r="26.743"
+                      gradientTransform="matrix(0 -.24 -1.055 0 532.979 557.576)"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop
+                        offset="0"
+                        stop-color="#B8B8B8"
+                        stop-opacity=".498"
+                      />
+                      <stop offset="1" stop-color="#7F7F7F" stop-opacity="0" />
+                    </radialGradient>
+                    <path
+                      opacity=".444"
+                      fill="url(#python-original-c)"
+                      d="M97.309 119.597c0 3.543-14.816 6.416-33.091 6.416-18.276 0-33.092-2.873-33.092-6.416 0-3.544 14.815-6.417 33.092-6.417 18.275 0 33.091 2.872 33.091 6.417z"
+                    />
+                  </svg>
+                </span>
+                Python
+              </span>
+              <span class="tool-pill">
+                <span class="tool-icon icon-sql">
+                  <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M8.562 15.256A21.2 21.2 0 0 0 16 16.449a21.2 21.2 0 0 0 7.438-1.194c1.864-.727 2.525-1.535 2.525-2V9.7a10.4 10.4 0 0 1-2.084 1.076A22.3 22.3 0 0 1 16 12.078a22.4 22.4 0 0 1-7.879-1.3A10.3 10.3 0 0 1 6.037 9.7v3.55c0 .474.663 1.278 2.525 2.006m0 6.705a15.6 15.6 0 0 0 2.6.741a25 25 0 0 0 4.838.453a25 25 0 0 0 4.838-.452a15.6 15.6 0 0 0 2.6-.741c1.864-.727 2.525-1.535 2.525-2v-3.39a10.7 10.7 0 0 1-1.692.825A23.5 23.5 0 0 1 16 18.74a23.5 23.5 0 0 1-8.271-1.348a11 11 0 0 1-1.692-.825v3.393c0 .466.663 1.271 2.525 2.001M16 30c5.5 0 9.963-1.744 9.963-3.894v-2.837a10.5 10.5 0 0 1-1.535.762l-.157.063A23.5 23.5 0 0 1 16 25.445a23.4 23.4 0 0 1-8.271-1.351l-.157-.063a10.5 10.5 0 0 1-1.535-.762v2.837C6.037 28.256 10.5 30 16 30"
+                    />
+                    <ellipse
+                      cx="16"
+                      cy="5.894"
+                      fill="currentColor"
+                      rx="9.963"
+                      ry="3.894"
+                    />
+                  </svg>
+                </span>
+                SQL
+              </span>
+              <span class="tool-pill">
+                <span class="tool-icon" style="color: #3b9be0">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M10.537.904L6.602 12.04l4.798.037l-3.748 11.018v.002L17.996 8.39h-5.022L17.847.903h-3.824zM6.903 4.91a.6.6 0 0 0-.412.17L.155 11.285a.68.68 0 0 0 0 .865l6.448 6.396a.625.625 0 0 0 .824 0a.64.64 0 0 0 0-.865l-5.436-5.53a.64.64 0 0 1 0-.865l5.324-5.344a.574.574 0 0 0 0-.865a.6.6 0 0 0-.412-.169zm10.193 0a.6.6 0 0 0-.412.17a.572.572 0 0 0 0 .864l5.435 5.343a.64.64 0 0 1 0 .866l-5.548 5.53a.64.64 0 0 0 0 .865a.625.625 0 0 0 .824 0l6.45-6.396a.68.68 0 0 0 0-.865l-6.337-6.208a.6.6 0 0 0-.412-.169"
+                    />
+                  </svg>
+                </span>
+                Azure Functions
+              </span>
+              <span class="tool-pill">
+                <span class="tool-icon">
+                  <svg
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 128 128"
+                  >
+                    <path
+                      fill="#E44D26"
+                      d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z"
+                    />
+                    <path
+                      fill="#F16529"
+                      d="M64 116.8l36.378-10.086 8.559-95.878H64z"
+                    />
+                    <path
+                      fill="#EBEBEB"
+                      d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z"
+                    />
+                    <path
+                      fill="#fff"
+                      d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z"
+                    />
+                  </svg>
+                </span>
+                HTML
+              </span>
+              <span class="tool-pill">
+                <span class="tool-icon">
+                  <svg
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 128 128"
+                  >
+                    <path
+                      fill="#1572B6"
+                      d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z"
+                    />
+                    <path
+                      fill="#33A9DC"
+                      d="M64.001 117.062l36.559-10.136 8.601-96.354h-45.16v106.49z"
+                    />
+                    <path
+                      fill="#fff"
+                      d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z"
+                    />
+                    <path
+                      fill="#EBEBEB"
+                      d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z"
+                    />
+                    <path
+                      fill="#fff"
+                      d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z"
+                    />
+                    <path
+                      fill="#EBEBEB"
+                      d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711h34.646zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711h16.447z"
+                    />
+                  </svg>
+                </span>
+                CSS
+              </span>
             </div>
           </div>
         </div>
@@ -1557,9 +1802,30 @@
 
           <div class="simple-row">
             <span class="contact-label">Location</span>
-            <span class="contact-value"
-              >Greater Hyderabad (On-site · Hybrid · Remote)</span
-            >
+            <span class="contact-value">
+              <svg
+                class="charminar-icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 21h18" />
+                <path d="M5 21V8l1-2 1 2v13" />
+                <path d="M17 21V8l1-2 1 2v13" />
+                <path d="M8.5 11V6.5l1-1.5 1 1.5V11" />
+                <path d="M13.5 11V6.5l1-1.5 1 1.5V11" />
+                <path d="M7 11h10" />
+                <path d="M7 14h10" />
+                <path d="M9.5 21v-4.5a2.5 2.5 0 0 1 5 0V21" />
+              </svg>
+              <span>Hyderabad</span>
+            </span>
           </div>
 
           <div class="simple-row">
@@ -1570,7 +1836,7 @@
               rel="noopener noreferrer"
               class="contact-value"
             >
-              linkedin.com/in/saianumolu ↗
+              linkedin.com/in/saianumolu07 ↗
             </a>
           </div>
 
@@ -1582,7 +1848,7 @@
               rel="noopener noreferrer"
               class="contact-value"
             >
-              github.com/saianumolu ↗
+              github.com/SAIANUMOLU07 ↗
             </a>
           </div>
         </div>
@@ -1595,7 +1861,30 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <span>© 2026 Sai Anumolu</span>
-        <span>Last updated: Dec 2026 · Hyderabad, India</span>
+        <span class="location-with-icon">
+          <svg
+            class="charminar-icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 21h18" />
+            <path d="M5 21V8l1-2 1 2v13" />
+            <path d="M17 21V8l1-2 1 2v13" />
+            <path d="M8.5 11V6.5l1-1.5 1 1.5V11" />
+            <path d="M13.5 11V6.5l1-1.5 1 1.5V11" />
+            <path d="M7 11h10" />
+            <path d="M7 14h10" />
+            <path d="M9.5 21v-4.5a2.5 2.5 0 0 1 5 0V21" />
+          </svg>
+          <span>Hyderabad</span>
+        </span>
       </div>
     </footer>
 
@@ -1645,44 +1934,31 @@
          -------------------------------------------------------------------- */
         const greetings = [
           {
-            text: "Olá!",
-            lang: "Portuguese",
-            dark: "#34d399",
-            light: "#059669",
-          },
-          {
-            text: "Namaste!",
-            lang: "Hindi",
-            dark: "#fb923c",
-            light: "#ea580c",
-          },
-          {
             text: "నమస్కారం!",
             lang: "Telugu",
             dark: "#2dd4bf",
             light: "#0d9488",
           },
-          { text: "Hallo!", lang: "German", dark: "#fbbf24", light: "#d97706" },
-          { text: "Ciao!", lang: "Italian", dark: "#f87171", light: "#dc2626" },
-          { text: "Hola!", lang: "Spanish", dark: "#ec4899", light: "#db2777" },
           {
-            text: "Bonjour!",
-            lang: "French",
-            dark: "#60a5fa",
-            light: "#2563eb",
+            text: "Hello!",
+            lang: "English",
+            dark: "#34d399",
+            light: "#059669",
           },
-          {
-            text: "안녕하세요!",
-            lang: "Korean",
-            dark: "#a78bfa",
-            light: "#7c3aed",
-          },
+          { text: "नमस्ते!", lang: "Hindi", dark: "#fb923c", light: "#ea580c" },
           {
             text: "こんにちは!",
             lang: "Japanese",
             dark: "#f472b6",
             light: "#be185d",
           },
+          {
+            text: "Bonjour!",
+            lang: "French",
+            dark: "#60a5fa",
+            light: "#2563eb",
+          },
+          { text: "Hola!", lang: "Spanish", dark: "#ec4899", light: "#db2777" },
         ];
 
         const greetingBtn = document.getElementById("greeting-btn");
@@ -1725,12 +2001,10 @@
             const nextIndex = (currentIndex + 1) % greetings.length;
             const nextItem = greetings[nextIndex];
 
-            // Phase 1: Fade out & slide up slightly (180ms)
             greetingWord.classList.remove("is-incoming", "is-pre-enter");
             greetingWord.classList.add("is-outgoing");
 
             setTimeout(function () {
-              // Phase 2: While invisible, swap text, update color & container width
               greetingWord.classList.remove("is-outgoing");
               greetingWord.classList.add("is-pre-enter");
 
@@ -1750,10 +2024,8 @@
               );
               greetingBtn.style.width = measureWidth(nextItem.text) + "px";
 
-              // Force reflow so browser registers pre-enter position
               void greetingWord.offsetHeight;
 
-              // Phase 3: Fade in & slide smoothly into place (220ms)
               requestAnimationFrame(function () {
                 greetingWord.classList.remove("is-pre-enter");
                 greetingWord.classList.add("is-incoming");
@@ -1894,7 +2166,6 @@
             if (!waveHand) return;
             if (waveTimer) clearTimeout(waveTimer);
 
-            // Reset & reflow so rapid/repeat clicks cleanly restart the wave
             waveHand.classList.remove("is-waving");
             void waveHand.offsetWidth;
             waveHand.classList.add("is-waving");
