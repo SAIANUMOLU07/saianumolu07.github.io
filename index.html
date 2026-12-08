@@ -7,28 +7,32 @@
       Sai Anumolu — Microsoft Dynamics 365 &amp; Power Platform Developer
     </title>
 
-    <!-- Google Fonts: Inter & JetBrains Mono (with system font fallbacks) -->
+    <!-- Google Fonts: Inter, JetBrains Mono & DotGothic16 (with system font fallbacks) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
     <style>
       /* ==========================================================================
-       1. Design Tokens & Theme Variables
-       ========================================================================== */
+         1. Design Tokens & Theme Variables
+         ========================================================================== */
       :root {
-        --bg: #0b0b0d;
+        --bg: #09090b;
         --surface: #121216;
         --surface-hover: rgba(255, 255, 255, 0.035);
-        --header-bg: rgba(11, 11, 13, 0.82);
+        --header-bg: rgba(9, 9, 11, 0.84);
         --text-primary: #f4f4f5;
         --text-secondary: #a1a1aa;
         --text-muted: #71717a;
         --border: rgba(255, 255, 255, 0.08);
         --border-strong: rgba(255, 255, 255, 0.14);
+        --dot-color: rgba(255, 255, 255, 0.09);
+        --dot-spotlight: rgba(255, 255, 255, 0.28);
+        --marker-color: rgba(255, 255, 255, 0.28);
+        --rail-line: rgba(255, 255, 255, 0.12);
         --accent: #34d399;
         --status-green: #22c55e;
         --say-hello-color: #ffffff;
@@ -43,15 +47,19 @@
       }
 
       html[data-theme="light"] {
-        --bg: #f9f9fb;
+        --bg: #fafafa;
         --surface: #ffffff;
         --surface-hover: rgba(0, 0, 0, 0.03);
-        --header-bg: rgba(249, 249, 251, 0.85);
+        --header-bg: rgba(250, 250, 250, 0.86);
         --text-primary: #18181b;
         --text-secondary: #52525b;
         --text-muted: #71717a;
         --border: rgba(0, 0, 0, 0.08);
         --border-strong: rgba(0, 0, 0, 0.15);
+        --dot-color: rgba(0, 0, 0, 0.09);
+        --dot-spotlight: rgba(0, 0, 0, 0.22);
+        --marker-color: rgba(0, 0, 0, 0.26);
+        --rail-line: rgba(0, 0, 0, 0.12);
         --accent: #059669;
         --status-green: #16a34a;
         --say-hello-color: #111114;
@@ -60,8 +68,8 @@
       }
 
       /* ==========================================================================
-       2. Base Reset & Editorial Container
-       ========================================================================== */
+         2. Base Reset, Dot-Matrix Canvas & Hairline Rail Frame
+         ========================================================================== */
       *,
       *::before,
       *::after {
@@ -78,6 +86,9 @@
 
       body {
         background-color: var(--bg);
+        background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+        background-size: 22px 22px;
+        background-position: -1px -1px;
         color: var(--text-primary);
         font-family: var(--font-sans);
         font-size: 15px;
@@ -86,6 +97,30 @@
         transition:
           background-color 0.2s ease,
           color 0.2s ease;
+      }
+
+      /* Cursor-reactive dot spotlight overlay */
+      .dot-spotlight {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image: radial-gradient(
+          var(--dot-spotlight) 1px,
+          transparent 1px
+        );
+        background-size: 22px 22px;
+        background-position: -1px -1px;
+        mask-image: radial-gradient(
+          120px circle at var(--mx, -999px) var(--my, -999px),
+          #000 0%,
+          transparent 100%
+        );
+        -webkit-mask-image: radial-gradient(
+          120px circle at var(--mx, -999px) var(--my, -999px),
+          #000 0%,
+          transparent 100%
+        );
       }
 
       a {
@@ -101,16 +136,20 @@
         cursor: pointer;
       }
 
-      .container {
+      /* Continuous 760px framed column with vertical 1px hairline rails */
+      .rail-frame {
+        position: relative;
         width: 100%;
-        max-width: 740px;
+        max-width: 760px;
         margin: 0 auto;
-        padding: 0 24px;
+        padding: 0 32px;
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
       }
 
       /* ==========================================================================
-       3. Sticky Top Navigation Bar
-       ========================================================================== */
+         3. Sticky Top Navigation Bar
+         ========================================================================== */
       .site-header {
         position: sticky;
         top: 0;
@@ -129,16 +168,96 @@
         gap: 16px;
       }
 
-      .monogram {
+      /* Corner '+' intersection markers on header rails */
+      .nav-inner::before,
+      .nav-inner::after {
+        content: "+";
+        position: absolute;
+        bottom: -6.5px;
         font-family: var(--font-mono);
-        font-size: 0.92rem;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-        color: var(--text-primary);
+        font-size: 11px;
+        line-height: 1;
+        color: var(--marker-color);
+        pointer-events: none;
+        user-select: none;
+        z-index: 5;
       }
 
-      .monogram-dot {
-        color: var(--accent);
+      .nav-inner::before {
+        left: -4px;
+      }
+
+      .nav-inner::after {
+        right: -4px;
+      }
+
+      .monogram {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 0;
+        border-radius: 4px;
+      }
+
+      .monogram:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+
+      .dot-matrix-logo {
+        height: 18px;
+        width: auto;
+        display: block;
+        overflow: visible;
+      }
+
+      .dot-matrix-logo .dot-off {
+        fill: rgba(255, 255, 255, 0.12);
+        transition: fill 0.2s ease;
+      }
+
+      html[data-theme="light"] .dot-matrix-logo .dot-off {
+        fill: rgba(0, 0, 0, 0.1);
+      }
+
+      .dot-matrix-logo .dot-on {
+        fill: var(--text-primary);
+        transition:
+          fill 0.2s ease,
+          filter 0.2s ease;
+      }
+
+      .monogram:hover .dot-matrix-logo .dot-on,
+      .monogram:focus-visible .dot-matrix-logo .dot-on {
+        animation: led-glitch-scan 0.55s steps(2, end) forwards;
+        animation-delay: calc(var(--col, 0) * 26ms);
+      }
+
+      @keyframes led-glitch-scan {
+        0% {
+          fill: var(--text-primary);
+          opacity: 1;
+          filter: none;
+        }
+        25% {
+          fill: var(--accent);
+          opacity: 0.35;
+          filter: drop-shadow(0 0 3px var(--accent));
+        }
+        55% {
+          fill: var(--accent);
+          opacity: 1;
+          filter: drop-shadow(0 0 4px var(--accent));
+        }
+        80% {
+          fill: var(--accent);
+          opacity: 0.65;
+          filter: drop-shadow(0 0 2px var(--accent));
+        }
+        100% {
+          fill: var(--accent);
+          opacity: 1;
+          filter: drop-shadow(0 0 3px rgba(52, 211, 153, 0.55));
+        }
       }
 
       .nav-right {
@@ -154,16 +273,39 @@
       }
 
       .nav-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
         font-family: var(--font-mono);
         font-size: 0.78rem;
         color: var(--text-secondary);
         transition: color 0.16s ease;
       }
 
+      .nav-link::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 999px;
+        background-color: var(--accent);
+        opacity: 0;
+        transform: scale(0.4);
+        transition:
+          opacity 0.18s ease,
+          transform 0.18s ease;
+      }
+
       .nav-link:hover,
-      .nav-link:focus-visible {
+      .nav-link:focus-visible,
+      .nav-link.is-active {
         color: var(--text-primary);
         outline: none;
+      }
+
+      .nav-link.is-active::before {
+        opacity: 1;
+        transform: scale(1);
       }
 
       .theme-toggle {
@@ -199,9 +341,11 @@
       }
 
       /* ==========================================================================
-       4. Main Layout & Hero Section
-       ========================================================================== */
-      main {
+         4. Main Layout & Hero Section
+         ========================================================================== */
+      main.rail-frame {
+        position: relative;
+        z-index: 1;
         padding-top: 68px;
         padding-bottom: 84px;
       }
@@ -410,13 +554,41 @@
       }
 
       /* ==========================================================================
-       5. Editorial Sections & Hairline Row Lists
-       ========================================================================== */
+         5. Editorial Sections & Hairline Row Lists
+         ========================================================================== */
       .section {
+        position: relative;
         padding-top: 56px;
         margin-top: 56px;
+        margin-left: -32px;
+        margin-right: -32px;
+        padding-left: 32px;
+        padding-right: 32px;
         border-top: 1px solid var(--border);
         scroll-margin-top: 72px;
+      }
+
+      /* Corner '+' intersection markers on section dividers */
+      .section::before,
+      .section::after {
+        content: "+";
+        position: absolute;
+        top: -6.5px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        line-height: 1;
+        color: var(--marker-color);
+        pointer-events: none;
+        user-select: none;
+        z-index: 5;
+      }
+
+      .section::before {
+        left: -4px;
+      }
+
+      .section::after {
+        right: -4px;
       }
 
       .section-header {
@@ -428,11 +600,25 @@
       }
 
       .section-heading {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
         font-family: var(--font-mono);
         font-size: 0.85rem;
         font-weight: 500;
         color: var(--text-secondary);
         letter-spacing: 0.01em;
+      }
+
+      /* Precision 6px emerald dot anchor beside section headings */
+      .section-heading::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.14);
+        flex-shrink: 0;
       }
 
       .action-link {
@@ -462,10 +648,64 @@
       }
 
       /* ==========================================================================
-       6. /experience Expandable CSS Grid Accordions & Nested Projects
-       ========================================================================== */
+         6. /experience Timeline Rail, Expandable Accordions & Nested Branch Lines
+         ========================================================================== */
+      .timeline-rail {
+        position: relative;
+        padding-left: 26px;
+      }
+
+      .timeline-rail::before {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 24px;
+        bottom: 26px;
+        width: 1px;
+        background-color: var(--rail-line);
+        pointer-events: none;
+      }
+
       .exp-item {
+        position: relative;
         border-bottom: 1px solid var(--border);
+      }
+
+      /* Milestone dots aligned on the timeline rail */
+      .timeline-rail .exp-item::before,
+      .timeline-rail .edu-block::before {
+        content: "";
+        position: absolute;
+        left: -25px;
+        top: 24px;
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        background-color: var(--bg);
+        border: 1.5px solid var(--text-muted);
+        z-index: 2;
+      }
+
+      /* Active pulsing emerald milestone dot for PMJ Gems & Jewellers */
+      .timeline-rail .exp-item:first-child::before {
+        background-color: var(--status-green);
+        border-color: var(--status-green);
+        box-shadow: 0 0 0 3px var(--bg);
+      }
+
+      .timeline-rail .exp-item:first-child::after {
+        content: "";
+        position: absolute;
+        left: -28px;
+        top: 21px;
+        width: 15px;
+        height: 15px;
+        border-radius: 999px;
+        background-color: var(--status-green);
+        opacity: 0.4;
+        animation: status-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        pointer-events: none;
+        z-index: 1;
       }
 
       .exp-trigger {
@@ -584,14 +824,57 @@
       }
 
       .nested-projects {
+        position: relative;
+        padding-left: 20px;
+        overflow: visible;
+      }
+
+      /* Vertical branch rail for nested client projects */
+      .nested-projects::before {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 0;
+        bottom: 22px;
+        width: 1px;
+        background-color: var(--rail-line);
+        pointer-events: none;
+      }
+
+      .nested-item {
+        position: relative;
         border: 1px solid var(--border);
         border-radius: 8px;
         background-color: var(--surface);
-        overflow: hidden;
       }
 
       .nested-item + .nested-item {
-        border-top: 1px solid var(--border);
+        margin-top: 10px;
+      }
+
+      /* L-shaped horizontal connector & 5px sub-dot into each nested project */
+      .nested-item::before {
+        content: "";
+        position: absolute;
+        left: -14px;
+        top: 22px;
+        width: 14px;
+        height: 1px;
+        background-color: var(--rail-line);
+        pointer-events: none;
+      }
+
+      .nested-item::after {
+        content: "";
+        position: absolute;
+        left: -16.5px;
+        top: 19.5px;
+        width: 5px;
+        height: 5px;
+        border-radius: 999px;
+        background-color: var(--bg);
+        border: 1.5px solid var(--text-muted);
+        pointer-events: none;
       }
 
       .nested-trigger {
@@ -649,8 +932,9 @@
         border-radius: 6px;
       }
 
-      /* Education Sub-Block */
+      /* Education Sub-Block on Timeline */
       .edu-block {
+        position: relative;
         margin-top: 22px;
         padding: 16px 8px;
         border-top: 1px dashed var(--border);
@@ -671,8 +955,8 @@
       }
 
       /* ==========================================================================
-       7. /certifications & /contact Rows
-       ========================================================================== */
+         7. /certifications & /contact Rows
+         ========================================================================== */
       .cert-row {
         display: flex;
         align-items: center;
@@ -790,9 +1074,17 @@
         transform: translateY(0);
       }
 
+      .visitor-count {
+        font-family: "DotGothic16", var(--font-mono);
+        font-size: 0.9rem;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.06em;
+        color: var(--text-primary);
+      }
+
       /* ==========================================================================
-       8. /tools Grouped Pill Badges with Inline SVG Brand Icons
-       ========================================================================== */
+         8. /tools Grouped Pill Badges with Inline SVG Brand Icons
+         ========================================================================== */
       .tools-groups {
         display: flex;
         flex-direction: column;
@@ -893,22 +1185,107 @@
       }
 
       /* ==========================================================================
-       9. Footer
-       ========================================================================== */
+         9. Footer & Live IST Dot-Matrix Glitch Clock
+         ========================================================================== */
       .site-footer {
+        position: relative;
+        z-index: 1;
         border-top: 1px solid var(--border);
-        padding: 28px 0 44px;
         font-family: var(--font-mono);
         font-size: 0.76rem;
         color: var(--text-muted);
       }
 
       .footer-inner {
+        padding-top: 28px;
+        padding-bottom: 44px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
         flex-wrap: wrap;
+      }
+
+      /* Corner '+' intersection markers on footer rails */
+      .footer-inner::before,
+      .footer-inner::after {
+        content: "+";
+        position: absolute;
+        top: -6.5px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        line-height: 1;
+        color: var(--marker-color);
+        pointer-events: none;
+        user-select: none;
+        z-index: 5;
+      }
+
+      .footer-inner::before {
+        left: -4px;
+      }
+
+      .footer-inner::after {
+        right: -4px;
+      }
+
+      .ist-clock {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "DotGothic16", var(--font-mono);
+        font-size: 0.85rem;
+        letter-spacing: 0.06em;
+        font-variant-numeric: tabular-nums;
+        color: var(--text-secondary);
+        cursor: default;
+      }
+
+      .ist-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background-color: var(--accent);
+        box-shadow: 0 0 8px rgba(52, 211, 153, 0.65);
+        flex-shrink: 0;
+        animation: ist-pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes ist-pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.35;
+        }
+      }
+
+      .ist-time {
+        display: inline-block;
+      }
+
+      .ist-time.is-ticking,
+      .ist-clock:hover .ist-time {
+        animation: ist-glitch-tick 180ms steps(2, end) forwards;
+      }
+
+      @keyframes ist-glitch-tick {
+        0% {
+          opacity: 0.45;
+          color: var(--accent);
+          text-shadow: 0 0 6px rgba(52, 211, 153, 0.55);
+        }
+        50% {
+          opacity: 1;
+          color: var(--accent);
+          text-shadow: 0 0 4px rgba(52, 211, 153, 0.35);
+        }
+        100% {
+          opacity: 1;
+          color: var(--text-secondary);
+          text-shadow: none;
+        }
       }
 
       .location-with-icon {
@@ -926,14 +1303,18 @@
       }
 
       /* ==========================================================================
-       10. Responsive & Accessibility
-       ========================================================================== */
+         10. Responsive & Accessibility
+         ========================================================================== */
       @media (max-width: 640px) {
+        .rail-frame {
+          padding: 0 18px;
+        }
+
         .nav-links {
           display: none;
         }
 
-        main {
+        main.rail-frame {
           padding-top: 48px;
           padding-bottom: 64px;
         }
@@ -941,6 +1322,32 @@
         .section {
           padding-top: 44px;
           margin-top: 44px;
+          margin-left: -18px;
+          margin-right: -18px;
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+
+        .timeline-rail {
+          padding-left: 20px;
+        }
+
+        .timeline-rail::before {
+          left: 4px;
+        }
+
+        .timeline-rail .exp-item::before,
+        .timeline-rail .edu-block::before {
+          left: -20px;
+        }
+
+        .timeline-rail .exp-item:first-child::after {
+          left: -23px;
+        }
+
+        .footer-inner {
+          padding-top: 24px;
+          padding-bottom: 36px;
         }
 
         .exp-trigger,
@@ -967,9 +1374,32 @@
         }
       }
 
+      @media (max-width: 520px) {
+        .footer-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (pointer: coarse) {
+        .dot-spotlight {
+          display: none;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
+        .dot-spotlight {
+          display: none;
+        }
+
         .status-dot-ping,
-        .wave-hand.is-waving {
+        .timeline-rail .exp-item:first-child::after,
+        .wave-hand.is-waving,
+        .monogram:hover .dot-matrix-logo .dot-on,
+        .monogram:focus-visible .dot-matrix-logo .dot-on,
+        .ist-dot,
+        .ist-time.is-ticking,
+        .ist-clock:hover .ist-time {
           animation: none;
         }
 
@@ -984,13 +1414,82 @@
     </style>
   </head>
   <body>
-    <!-- ======================================================================
-       Top Navigation Bar
-       ====================================================================== -->
+    <div class="dot-spotlight" id="dot-spotlight" aria-hidden="true"></div>
+
     <header class="site-header">
-      <div class="container nav-inner">
+      <div class="rail-frame nav-inner">
         <a href="#" class="monogram" aria-label="Sai Anumolu — Home">
-          SA<span class="monogram-dot">.</span>
+          <svg
+            class="dot-matrix-logo"
+            viewBox="0 0 44 20"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <!-- Row 0 -->
+            <circle cx="2" cy="2" r="1.35" class="dot-on" style="--col: 0" />
+            <circle cx="6" cy="2" r="1.35" class="dot-on" style="--col: 1" />
+            <circle cx="10" cy="2" r="1.35" class="dot-on" style="--col: 2" />
+            <circle cx="14" cy="2" r="1.35" class="dot-on" style="--col: 3" />
+            <circle cx="18" cy="2" r="1.35" class="dot-on" style="--col: 4" />
+            <circle cx="22" cy="2" r="1.35" class="dot-off" />
+            <circle cx="26" cy="2" r="1.35" class="dot-off" />
+            <circle cx="30" cy="2" r="1.35" class="dot-on" style="--col: 7" />
+            <circle cx="34" cy="2" r="1.35" class="dot-on" style="--col: 8" />
+            <circle cx="38" cy="2" r="1.35" class="dot-on" style="--col: 9" />
+            <circle cx="42" cy="2" r="1.35" class="dot-off" />
+
+            <!-- Row 1 -->
+            <circle cx="2" cy="6" r="1.35" class="dot-on" style="--col: 0" />
+            <circle cx="6" cy="6" r="1.35" class="dot-off" />
+            <circle cx="10" cy="6" r="1.35" class="dot-off" />
+            <circle cx="14" cy="6" r="1.35" class="dot-off" />
+            <circle cx="18" cy="6" r="1.35" class="dot-off" />
+            <circle cx="22" cy="6" r="1.35" class="dot-off" />
+            <circle cx="26" cy="6" r="1.35" class="dot-on" style="--col: 6" />
+            <circle cx="30" cy="6" r="1.35" class="dot-off" />
+            <circle cx="34" cy="6" r="1.35" class="dot-off" />
+            <circle cx="38" cy="6" r="1.35" class="dot-off" />
+            <circle cx="42" cy="6" r="1.35" class="dot-on" style="--col: 10" />
+
+            <!-- Row 2 -->
+            <circle cx="2" cy="10" r="1.35" class="dot-on" style="--col: 0" />
+            <circle cx="6" cy="10" r="1.35" class="dot-on" style="--col: 1" />
+            <circle cx="10" cy="10" r="1.35" class="dot-on" style="--col: 2" />
+            <circle cx="14" cy="10" r="1.35" class="dot-on" style="--col: 3" />
+            <circle cx="18" cy="10" r="1.35" class="dot-on" style="--col: 4" />
+            <circle cx="22" cy="10" r="1.35" class="dot-off" />
+            <circle cx="26" cy="10" r="1.35" class="dot-on" style="--col: 6" />
+            <circle cx="30" cy="10" r="1.35" class="dot-on" style="--col: 7" />
+            <circle cx="34" cy="10" r="1.35" class="dot-on" style="--col: 8" />
+            <circle cx="38" cy="10" r="1.35" class="dot-on" style="--col: 9" />
+            <circle cx="42" cy="10" r="1.35" class="dot-on" style="--col: 10" />
+
+            <!-- Row 3 -->
+            <circle cx="2" cy="14" r="1.35" class="dot-off" />
+            <circle cx="6" cy="14" r="1.35" class="dot-off" />
+            <circle cx="10" cy="14" r="1.35" class="dot-off" />
+            <circle cx="14" cy="14" r="1.35" class="dot-off" />
+            <circle cx="18" cy="14" r="1.35" class="dot-on" style="--col: 4" />
+            <circle cx="22" cy="14" r="1.35" class="dot-off" />
+            <circle cx="26" cy="14" r="1.35" class="dot-on" style="--col: 6" />
+            <circle cx="30" cy="14" r="1.35" class="dot-off" />
+            <circle cx="34" cy="14" r="1.35" class="dot-off" />
+            <circle cx="38" cy="14" r="1.35" class="dot-off" />
+            <circle cx="42" cy="14" r="1.35" class="dot-on" style="--col: 10" />
+
+            <!-- Row 4 -->
+            <circle cx="2" cy="18" r="1.35" class="dot-on" style="--col: 0" />
+            <circle cx="6" cy="18" r="1.35" class="dot-on" style="--col: 1" />
+            <circle cx="10" cy="18" r="1.35" class="dot-on" style="--col: 2" />
+            <circle cx="14" cy="18" r="1.35" class="dot-on" style="--col: 3" />
+            <circle cx="18" cy="18" r="1.35" class="dot-on" style="--col: 4" />
+            <circle cx="22" cy="18" r="1.35" class="dot-off" />
+            <circle cx="26" cy="18" r="1.35" class="dot-on" style="--col: 6" />
+            <circle cx="30" cy="18" r="1.35" class="dot-off" />
+            <circle cx="34" cy="18" r="1.35" class="dot-off" />
+            <circle cx="38" cy="18" r="1.35" class="dot-off" />
+            <circle cx="42" cy="18" r="1.35" class="dot-on" style="--col: 10" />
+          </svg>
         </a>
 
         <div class="nav-right">
@@ -1043,9 +1542,9 @@
     </header>
 
     <!-- ======================================================================
-       Main Editorial Column
-       ====================================================================== -->
-    <main class="container">
+         Main Editorial Column (Framed by Hairline Rails)
+         ====================================================================== -->
+    <main class="rail-frame">
       <!-- 1. Hero / Intro -->
       <section aria-label="Introduction">
         <h1 class="hero-headline">
@@ -1071,8 +1570,7 @@
         ></span>
 
         <p class="hero-role">
-          Microsoft Dynamics 365 &amp; Power Platform Developer · Hyderabad,
-          India
+          Microsoft Dynamics 365 &amp; Power Platform Developer
         </p>
 
         <p class="hero-bio">
@@ -1122,259 +1620,268 @@
           </a>
         </div>
 
-        <div class="row-list">
-          <!-- Row 1: PMJ Gems & Jewellers (Expandable) -->
-          <article class="exp-item" data-expandable>
-            <button type="button" class="exp-trigger" aria-expanded="false">
-              <div class="exp-left">
-                <span class="exp-company"
-                  >PMJ Gems &amp; Jewellers Pvt Ltd</span
-                >
-                <span class="exp-role">Executive Software Engineering</span>
-              </div>
-              <div class="exp-right">
-                <span class="exp-badge-current">Present</span>
-                <svg
-                  class="exp-chevron"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </div>
-            </button>
-            <div class="exp-details">
-              <div class="exp-details-inner">
-                <div class="exp-details-content">
-                  <div class="exp-meta-line">
-                    Full-time · On-site · Hyderabad, India
-                  </div>
-                  <ul class="exp-bullets">
-                    <li>
-                      Building and supporting enterprise software engineering
-                      initiatives across Microsoft Dynamics 365 CRM, Power
-                      Platform, and Dynamics 365 Finance &amp; Operations
-                      (F&amp;O) / ERP.
-                    </li>
-                    <li>
-                      Streamlining internal business workflows, automations, and
-                      cross-system integrations for retail and enterprise
-                      operations.
-                    </li>
-                  </ul>
+        <div class="timeline-rail">
+          <div class="row-list">
+            <!-- Row 1: PMJ Gems & Jewellers (Expandable) -->
+            <article class="exp-item" data-expandable>
+              <button type="button" class="exp-trigger" aria-expanded="false">
+                <div class="exp-left">
+                  <span class="exp-company"
+                    >PMJ Gems &amp; Jewellers Pvt Ltd</span
+                  >
+                  <span class="exp-role">Executive Software Engineering</span>
                 </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Row 2: iNotch (Expandable with Nested Client Projects) -->
-          <article class="exp-item" data-expandable>
-            <button type="button" class="exp-trigger" aria-expanded="false">
-              <div class="exp-left">
-                <span class="exp-company">iNotch</span>
-                <span class="exp-role">MS Dynamics CRM Developer</span>
-              </div>
-              <div class="exp-right">
-                <span>Feb 2024 – Aug 2026</span>
-                <svg
-                  class="exp-chevron"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </div>
-            </button>
-            <div class="exp-details">
-              <div class="exp-details-inner">
-                <div class="exp-details-content">
-                  <div class="exp-meta-line">
-                    Full-time · Remote · Chennai, India
-                  </div>
-                  <div class="nested-projects-header">Client Projects (3)</div>
-
-                  <div class="nested-projects">
-                    <!-- Nested Project 1: DSG Customer Onboarding -->
-                    <div class="nested-item" data-nested-expandable>
-                      <button
-                        type="button"
-                        class="nested-trigger"
-                        aria-expanded="false"
-                      >
-                        <span class="nested-title"
-                          >DSG Customer Onboarding (Fidelity National
-                          Financial)</span
-                        >
-                        <span class="nested-right">
-                          <span>Mar 2025 – Aug 2026</span>
-                          <svg
-                            class="nested-chevron"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                          </svg>
-                        </span>
-                      </button>
-                      <div class="nested-details">
-                        <div class="nested-details-inner">
-                          <div class="nested-details-content">
-                            Developed and customized a Microsoft Dynamics 365
-                            CRM onboarding solution for DSG (a division of
-                            Fidelity National Financial) enabling external users
-                            to submit info/documents and officers to review and
-                            approve. Configured entities, fields, relationships,
-                            forms, views, business rules, security roles, and
-                            ribbon customizations; built JavaScript, C# plugins,
-                            workflows, Power Automate flows, custom pages in
-                            Model-driven apps, Power Pages, and features like
-                            Verify to Fly and Offer Compensation.
-                            <div class="project-tags">
-                              <span class="project-tag">Dynamics 365 CRM</span>
-                              <span class="project-tag">Power Apps</span>
-                              <span class="project-tag">Power Automate</span>
-                              <span class="project-tag">Power Pages</span>
-                              <span class="project-tag">JavaScript</span>
-                              <span class="project-tag">C#</span>
-                              <span class="project-tag">Plugins</span>
-                              <span class="project-tag">XrmToolBox</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                <div class="exp-right">
+                  <span class="exp-badge-current">Present</span>
+                  <svg
+                    class="exp-chevron"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+              </button>
+              <div class="exp-details">
+                <div class="exp-details-inner">
+                  <div class="exp-details-content">
+                    <div class="exp-meta-line">
+                      Full-time · On-site
                     </div>
-
-                    <!-- Nested Project 2: Records Center (UST) -->
-                    <div class="nested-item" data-nested-expandable>
-                      <button
-                        type="button"
-                        class="nested-trigger"
-                        aria-expanded="false"
-                      >
-                        <span class="nested-title">Records Center (UST)</span>
-                        <span class="nested-right">
-                          <span>May 2024 – Mar 2025</span>
-                          <svg
-                            class="nested-chevron"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                          </svg>
-                        </span>
-                      </button>
-                      <div class="nested-details">
-                        <div class="nested-details-inner">
-                          <div class="nested-details-content">
-                            Built a Dynamics 365 CRM-based Records Center app
-                            for managing physical/electronic document requests,
-                            tracking, notifications, and reviews using CRM
-                            customizations, plugins, JavaScript, workflows,
-                            Azure Functions, Canvas Apps, Power Automate,
-                            security roles, SQL, and XrmToolBox; also created
-                            functional design docs, user guides, and unit test
-                            cases.
-                            <div class="project-tags">
-                              <span class="project-tag">Dynamics 365 CRM</span>
-                              <span class="project-tag">Plugins</span>
-                              <span class="project-tag">JavaScript</span>
-                              <span class="project-tag">Workflows</span>
-                              <span class="project-tag">Azure Functions</span>
-                              <span class="project-tag">Canvas Apps</span>
-                              <span class="project-tag">Power Automate</span>
-                              <span class="project-tag">SQL</span>
-                              <span class="project-tag">XrmToolBox</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Nested Project 3: Done Deals (Southwestern Airways) -->
-                    <div class="nested-item" data-nested-expandable>
-                      <button
-                        type="button"
-                        class="nested-trigger"
-                        aria-expanded="false"
-                      >
-                        <span class="nested-title"
-                          >Done Deals (Southwestern Airways)</span
-                        >
-                        <span class="nested-right">
-                          <span>Feb 2024 – Apr 2024</span>
-                          <svg
-                            class="nested-chevron"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                          </svg>
-                        </span>
-                      </button>
-                      <div class="nested-details">
-                        <div class="nested-details-inner">
-                          <div class="nested-details-content">
-                            Worked during internship/training on CRM
-                            customization, entity/field setup, forms, views,
-                            relationships, JavaScript, workflows, Power
-                            Automate, SQL validation, security configuration,
-                            testing, and debugging.
-                            <div class="project-tags">
-                              <span class="project-tag">Dynamics 365 CRM</span>
-                              <span class="project-tag">JavaScript</span>
-                              <span class="project-tag">Workflows</span>
-                              <span class="project-tag">Power Automate</span>
-                              <span class="project-tag">SQL</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                    <ul class="exp-bullets">
+                      <li>
+                        Building and supporting enterprise software engineering
+                        initiatives across Microsoft Dynamics 365 CRM, Power
+                        Platform, and Dynamics 365 Finance &amp; Operations
+                        (F&amp;O) / ERP.
+                      </li>
+                      <li>
+                        Streamlining internal business workflows, automations,
+                        and cross-system integrations for retail and enterprise
+                        operations.
+                      </li>
+                    </ul>
                   </div>
                 </div>
               </div>
-            </div>
-          </article>
-        </div>
+            </article>
 
-        <!-- Education Sub-Block -->
-        <div class="edu-block">
-          <div class="exp-left">
-            <span class="edu-label">Education</span>
-            <span class="exp-company"
-              >Malla Reddy Engineering College (MREC)</span
-            >
-            <span class="exp-role"
-              >BTech in Computer Science and Engineering</span
-            >
+            <!-- Row 2: iNotch (Expandable with Nested Client Projects) -->
+            <article class="exp-item" data-expandable>
+              <button type="button" class="exp-trigger" aria-expanded="false">
+                <div class="exp-left">
+                  <span class="exp-company">iNotch</span>
+                  <span class="exp-role">MS Dynamics CRM Developer</span>
+                </div>
+                <div class="exp-right">
+                  <span>Feb 2024 – Aug 2026</span>
+                  <svg
+                    class="exp-chevron"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+              </button>
+              <div class="exp-details">
+                <div class="exp-details-inner">
+                  <div class="exp-details-content">
+                    <div class="exp-meta-line">
+                      Full-time · Remote · Chennai, India
+                    </div>
+                    <div class="nested-projects-header">Client Projects (3)</div>
+
+                    <div class="nested-projects">
+                      <!-- Nested Project 1: DSG Customer Onboarding -->
+                      <div class="nested-item" data-nested-expandable>
+                        <button
+                          type="button"
+                          class="nested-trigger"
+                          aria-expanded="false"
+                        >
+                          <span class="nested-title"
+                            >DSG Customer Onboarding (Fidelity National
+                            Financial)</span
+                          >
+                          <span class="nested-right">
+                            <span>Mar 2025 – Aug 2026</span>
+                            <svg
+                              class="nested-chevron"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                          </span>
+                        </button>
+                        <div class="nested-details">
+                          <div class="nested-details-inner">
+                            <div class="nested-details-content">
+                              Developed and customized a Microsoft Dynamics 365
+                              CRM onboarding solution for DSG (a division of
+                              Fidelity National Financial) enabling external
+                              users to submit info/documents and officers to
+                              review and approve. Configured entities, fields,
+                              relationships, forms, views, business rules,
+                              security roles, and ribbon customizations; built
+                              JavaScript, C# plugins, workflows, Power Automate
+                              flows, custom pages in Model-driven apps, Power
+                              Pages, and features like Verify to Fly and Offer
+                              Compensation.
+                              <div class="project-tags">
+                                <span class="project-tag"
+                                  >Dynamics 365 CRM</span
+                                >
+                                <span class="project-tag">Power Apps</span>
+                                <span class="project-tag">Power Automate</span>
+                                <span class="project-tag">Power Pages</span>
+                                <span class="project-tag">JavaScript</span>
+                                <span class="project-tag">C#</span>
+                                <span class="project-tag">Plugins</span>
+                                <span class="project-tag">XrmToolBox</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Nested Project 2: Records Center (UST) -->
+                      <div class="nested-item" data-nested-expandable>
+                        <button
+                          type="button"
+                          class="nested-trigger"
+                          aria-expanded="false"
+                        >
+                          <span class="nested-title">Records Center (UST)</span>
+                          <span class="nested-right">
+                            <span>May 2024 – Mar 2025</span>
+                            <svg
+                              class="nested-chevron"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                          </span>
+                        </button>
+                        <div class="nested-details">
+                          <div class="nested-details-inner">
+                            <div class="nested-details-content">
+                              Built a Dynamics 365 CRM-based Records Center app
+                              for managing physical/electronic document
+                              requests, tracking, notifications, and reviews
+                              using CRM customizations, plugins, JavaScript,
+                              workflows, Azure Functions, Canvas Apps, Power
+                              Automate, security roles, SQL, and XrmToolBox;
+                              also created functional design docs, user guides,
+                              and unit test cases.
+                              <div class="project-tags">
+                                <span class="project-tag"
+                                  >Dynamics 365 CRM</span
+                                >
+                                <span class="project-tag">Plugins</span>
+                                <span class="project-tag">JavaScript</span>
+                                <span class="project-tag">Workflows</span>
+                                <span class="project-tag">Azure Functions</span>
+                                <span class="project-tag">Canvas Apps</span>
+                                <span class="project-tag">Power Automate</span>
+                                <span class="project-tag">SQL</span>
+                                <span class="project-tag">XrmToolBox</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Nested Project 3: Done Deals (Southwestern Airways) -->
+                      <div class="nested-item" data-nested-expandable>
+                        <button
+                          type="button"
+                          class="nested-trigger"
+                          aria-expanded="false"
+                        >
+                          <span class="nested-title"
+                            >Done Deals (Southwestern Airways)</span
+                          >
+                          <span class="nested-right">
+                            <span>Feb 2024 – Apr 2024</span>
+                            <svg
+                              class="nested-chevron"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                          </span>
+                        </button>
+                        <div class="nested-details">
+                          <div class="nested-details-inner">
+                            <div class="nested-details-content">
+                              Worked during internship/training on CRM
+                              customization, entity/field setup, forms, views,
+                              relationships, JavaScript, workflows, Power
+                              Automate, SQL validation, security configuration,
+                              testing, and debugging.
+                              <div class="project-tags">
+                                <span class="project-tag"
+                                  >Dynamics 365 CRM</span
+                                >
+                                <span class="project-tag">JavaScript</span>
+                                <span class="project-tag">Workflows</span>
+                                <span class="project-tag">Power Automate</span>
+                                <span class="project-tag">SQL</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
           </div>
-          <div class="exp-right">
-            <span>May 2024</span>
+
+          <!-- Education Sub-Block -->
+          <div class="edu-block">
+            <div class="exp-left">
+              <span class="edu-label">Education</span>
+              <span class="exp-company"
+                >Malla Reddy Engineering College (MREC)</span
+              >
+              <span class="exp-role"
+                >BTech in Computer Science and Engineering</span
+              >
+            </div>
+            <div class="exp-right">
+              <span>May 2024</span>
+            </div>
           </div>
         </div>
       </section>
@@ -1851,46 +2358,36 @@
               github.com/SAIANUMOLU07 ↗
             </a>
           </div>
+
+          <div class="simple-row">
+            <span class="contact-label">Visitors</span>
+            <span
+              id="visitor-count"
+              class="contact-value visitor-count"
+              aria-live="polite"
+              >00001</span
+            >
+          </div>
         </div>
       </section>
     </main>
 
     <!-- ======================================================================
-       Footer
-       ====================================================================== -->
+         Footer
+         ====================================================================== -->
     <footer class="site-footer">
-      <div class="container footer-inner">
+      <div class="rail-frame footer-inner">
         <span>© 2026 Sai Anumolu</span>
-        <span class="location-with-icon">
-          <svg
-            class="charminar-icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M3 21h18" />
-            <path d="M5 21V8l1-2 1 2v13" />
-            <path d="M17 21V8l1-2 1 2v13" />
-            <path d="M8.5 11V6.5l1-1.5 1 1.5V11" />
-            <path d="M13.5 11V6.5l1-1.5 1 1.5V11" />
-            <path d="M7 11h10" />
-            <path d="M7 14h10" />
-            <path d="M9.5 21v-4.5a2.5 2.5 0 0 1 5 0V21" />
-          </svg>
-          <span>Hyderabad</span>
+        <span class="ist-clock" aria-label="Live Indian Standard Time">
+          <span class="ist-dot" aria-hidden="true"></span>
+          <span>IST · <span id="ist-time" class="ist-time">--:--:--</span></span>
         </span>
       </div>
     </footer>
 
     <!-- ======================================================================
-       Vanilla JavaScript (Zero External Dependencies)
-       ====================================================================== -->
+         Vanilla JavaScript (Zero External Dependencies)
+         ====================================================================== -->
     <script>
       (function () {
         "use strict";
@@ -1898,8 +2395,8 @@
         const root = document.documentElement;
 
         /* --------------------------------------------------------------------
-         1. Theme Persistence & Toggle (Safe for Sandboxed Iframes)
-         -------------------------------------------------------------------- */
+           1. Theme Persistence & Toggle (Safe for Sandboxed Iframes)
+           -------------------------------------------------------------------- */
         let applyGreetingColor = null;
 
         try {
@@ -1930,8 +2427,8 @@
         }
 
         /* --------------------------------------------------------------------
-         2. Sequential Single-Element Multi-Language Greeting Cycle
-         -------------------------------------------------------------------- */
+           2. Sequential Single-Element Multi-Language Greeting Cycle
+           -------------------------------------------------------------------- */
         const greetings = [
           {
             text: "నమస్కారం!",
@@ -2075,8 +2572,8 @@
         }
 
         /* --------------------------------------------------------------------
-         3. Expandable Experience Rows & Nested Client Project Accordions
-         -------------------------------------------------------------------- */
+           3. Expandable Experience Rows & Nested Client Project Accordions
+           -------------------------------------------------------------------- */
         const expandableItems = document.querySelectorAll("[data-expandable]");
         expandableItems.forEach(function (item) {
           const trigger = item.querySelector(":scope > .exp-trigger");
@@ -2103,8 +2600,8 @@
         });
 
         /* --------------------------------------------------------------------
-         4. Safe Email Copy to Clipboard (execCommand Fallback for Iframes)
-         -------------------------------------------------------------------- */
+           4. Safe Email Copy to Clipboard (execCommand Fallback for Iframes)
+           -------------------------------------------------------------------- */
         const copyEmailBtn = document.getElementById("copy-email-btn");
         const copiedPill = document.getElementById("copied-pill");
         let copiedTimer = null;
@@ -2155,8 +2652,8 @@
         }
 
         /* --------------------------------------------------------------------
-         5. "Say hello!" Interactive Waving Hand Trigger (No Page Jump)
-         -------------------------------------------------------------------- */
+           5. "Say hello!" Interactive Waving Hand Trigger (No Page Jump)
+           -------------------------------------------------------------------- */
         const sayHelloTrigger = document.getElementById("say-hello-trigger");
         if (sayHelloTrigger) {
           const waveHand = sayHelloTrigger.querySelector(".wave-hand");
@@ -2174,6 +2671,191 @@
               waveHand.classList.remove("is-waving");
             }, 1650);
           });
+        }
+
+        /* --------------------------------------------------------------------
+           6. Accurate Scroll-Spy Navigation
+           -------------------------------------------------------------------- */
+        const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+        const trackedSections = navLinks
+          .map(function (link) {
+            const id = link.getAttribute("href");
+            return id && id.startsWith("#") ? document.querySelector(id) : null;
+          })
+          .filter(Boolean);
+
+        if (navLinks.length && trackedSections.length) {
+          let scrollTicking = false;
+
+          function updateActiveNav() {
+            scrollTicking = false;
+            const atBottom =
+              window.innerHeight + window.scrollY >=
+              document.documentElement.scrollHeight - 24;
+
+            let activeId = "";
+
+            if (atBottom) {
+              activeId = trackedSections[trackedSections.length - 1].id;
+            } else {
+              for (let i = 0; i < trackedSections.length; i++) {
+                const rect = trackedSections[i].getBoundingClientRect();
+                if (rect.top <= 140) {
+                  activeId = trackedSections[i].id;
+                }
+              }
+            }
+
+            navLinks.forEach(function (link) {
+              const isMatch = link.getAttribute("href") === "#" + activeId;
+              link.classList.toggle("is-active", isMatch);
+            });
+          }
+
+          window.addEventListener(
+            "scroll",
+            function () {
+              if (!scrollTicking) {
+                scrollTicking = true;
+                requestAnimationFrame(updateActiveNav);
+              }
+            },
+            { passive: true },
+          );
+
+          updateActiveNav();
+        }
+
+        /* --------------------------------------------------------------------
+           7. Cursor-Reactive Dot Spotlight (rAF-Throttled)
+           -------------------------------------------------------------------- */
+        const spotlightEl = document.getElementById("dot-spotlight");
+        const isCoarsePointer =
+          window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+        const prefersReducedMotion =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (spotlightEl && !isCoarsePointer && !prefersReducedMotion) {
+          let mouseX = -999;
+          let mouseY = -999;
+          let spotlightTicking = false;
+
+          function renderSpotlight() {
+            spotlightTicking = false;
+            spotlightEl.style.setProperty("--mx", mouseX + "px");
+            spotlightEl.style.setProperty("--my", mouseY + "px");
+          }
+
+          function resetSpotlight() {
+            mouseX = -999;
+            mouseY = -999;
+            if (!spotlightTicking) {
+              spotlightTicking = true;
+              requestAnimationFrame(renderSpotlight);
+            }
+          }
+
+          document.addEventListener(
+            "mousemove",
+            function (e) {
+              mouseX = e.clientX;
+              mouseY = e.clientY;
+              if (!spotlightTicking) {
+                spotlightTicking = true;
+                requestAnimationFrame(renderSpotlight);
+              }
+            },
+            { passive: true },
+          );
+
+          document.documentElement.addEventListener(
+            "mouseleave",
+            resetSpotlight,
+          );
+          window.addEventListener("blur", resetSpotlight);
+        }
+
+        /* --------------------------------------------------------------------
+           8. Live Nothing OS–Inspired IST Dot-Matrix Glitch Clock
+           -------------------------------------------------------------------- */
+        const istTimeEl = document.getElementById("ist-time");
+        if (istTimeEl) {
+          const istFormatter = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Kolkata",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false,
+          });
+
+          let lastFormatted = "";
+          let tickTimer = null;
+
+          function updateISTClock() {
+            const formatted = istFormatter.format(new Date());
+            if (formatted !== lastFormatted) {
+              const isInitial = lastFormatted === "";
+              lastFormatted = formatted;
+              istTimeEl.textContent = formatted;
+
+              if (!isInitial && !prefersReducedMotion) {
+                if (tickTimer) clearTimeout(tickTimer);
+                istTimeEl.classList.remove("is-ticking");
+                void istTimeEl.offsetWidth;
+                istTimeEl.classList.add("is-ticking");
+                tickTimer = setTimeout(function () {
+                  istTimeEl.classList.remove("is-ticking");
+                }, 185);
+              }
+            }
+          }
+
+          updateISTClock();
+          setInterval(updateISTClock, 1000);
+        }
+
+        /* --------------------------------------------------------------------
+           9. Live Visitor Counter (Session-Aware with Safe Iframe Fallback)
+           -------------------------------------------------------------------- */
+        const visitorCountEl = document.getElementById("visitor-count");
+        if (visitorCountEl && typeof fetch === "function") {
+          const VISIT_FLAG = "sa-portfolio-visited";
+          let hasVisited = false;
+
+          try {
+            hasVisited = sessionStorage.getItem(VISIT_FLAG) === "1";
+          } catch (err) {
+            // Ignore storage errors in sandboxed preview iframes
+          }
+
+          const endpoint = hasVisited
+            ? "https://api.counterapi.dev/v1/saianumolu07-portfolio/visits"
+            : "https://api.counterapi.dev/v1/saianumolu07-portfolio/visits/up";
+
+          fetch(endpoint)
+            .then(function (res) {
+              if (!res.ok) throw new Error("Counter API error");
+              return res.json();
+            })
+            .then(function (data) {
+              if (data && typeof data.count === "number") {
+                visitorCountEl.textContent = String(data.count).padStart(
+                  5,
+                  "0",
+                );
+                if (!hasVisited) {
+                  try {
+                    sessionStorage.setItem(VISIT_FLAG, "1");
+                  } catch (err) {
+                    // Ignore storage errors
+                  }
+                }
+              }
+            })
+            .catch(function () {
+              // Fail silently and keep 00001 displayed when offline or blocked
+            });
         }
       })();
     </script>
