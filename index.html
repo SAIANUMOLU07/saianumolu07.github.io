@@ -7,18 +7,57 @@
       Sai Anumolu — Microsoft Dynamics 365 &amp; Power Platform Developer
     </title>
 
-    <!-- Google Fonts: Inter, JetBrains Mono & DotGothic16 (with system font fallbacks) -->
+    <!-- Theme: resolve before first paint (no flash). Saved choice, else system preference. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("sa-portfolio-theme");
+          if (t !== "light" && t !== "dark" && t !== "pond") {
+            t = matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- SEO / social -->
+    <meta
+      name="description"
+      content="Sai Anumolu — Dynamics 365 CRM &amp; Power Platform developer in Hyderabad. Experience, certifications and tools."
+    />
+    <meta name="theme-color" content="#09090b" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309090b'/%3E%3Ccircle cx='9' cy='16' r='2.6' fill='%2334d399'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23f4f4f5'/%3E%3Ccircle cx='23' cy='16' r='2.6' fill='%23f4f4f5'/%3E%3C/svg%3E"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Sai Anumolu — Dynamics 365 &amp; Power Platform Developer"
+    />
+    <meta
+      property="og:description"
+      content="Experience, certifications and tools."
+    />
+    <meta property="og:url" content="https://saianumolu07.github.io/" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Fonts: Inter + JetBrains Mono; DotGothic16 subset to the glyphs actually used (digits : - ·) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DotGothic16&text=0123456789%3A-%C2%B7&display=swap"
       rel="stylesheet"
     />
 
     <style>
-      /* ==========================================================================
-         1. Design Tokens & Theme Variables
-         ========================================================================== */
       :root {
         --bg: #09090b;
         --surface: #121216;
@@ -26,7 +65,7 @@
         --header-bg: rgba(9, 9, 11, 0.84);
         --text-primary: #f4f4f5;
         --text-secondary: #a1a1aa;
-        --text-muted: #71717a;
+        --text-muted: #8b8b95;
         --border: rgba(255, 255, 255, 0.08);
         --border-strong: rgba(255, 255, 255, 0.14);
         --dot-color: rgba(255, 255, 255, 0.09);
@@ -35,6 +74,7 @@
         --rail-line: rgba(255, 255, 255, 0.12);
         --accent: #34d399;
         --status-green: #22c55e;
+        --status-text: #4ade80;
         --say-hello-color: #ffffff;
         --tag-bg: rgba(255, 255, 255, 0.045);
         --tag-border: rgba(255, 255, 255, 0.09);
@@ -46,7 +86,12 @@
           Consolas, monospace;
       }
 
+      html[data-theme="dark"] {
+        color-scheme: dark;
+      }
+
       html[data-theme="light"] {
+        color-scheme: light;
         --bg: #fafafa;
         --surface: #ffffff;
         --surface-hover: rgba(0, 0, 0, 0.03);
@@ -62,14 +107,35 @@
         --rail-line: rgba(0, 0, 0, 0.12);
         --accent: #059669;
         --status-green: #16a34a;
+        --status-text: #166534;
         --say-hello-color: #111114;
         --tag-bg: rgba(0, 0, 0, 0.04);
         --tag-border: rgba(0, 0, 0, 0.09);
       }
 
-      /* ==========================================================================
-         2. Base Reset, Dot-Matrix Canvas & Hairline Rail Frame
-         ========================================================================== */
+      html[data-theme="pond"] {
+        color-scheme: light;
+        --bg: transparent;
+        --surface: rgba(255, 255, 255, 0.18);
+        --surface-hover: rgba(255, 255, 255, 0.3);
+        --header-bg: rgba(235, 246, 249, 0.22);
+        --text-primary: #0f172a;
+        --text-secondary: #1e293b;
+        --text-muted: #475569;
+        --border: rgba(15, 23, 42, 0.11);
+        --border-strong: rgba(15, 23, 42, 0.2);
+        --dot-color: transparent;
+        --dot-spotlight: transparent;
+        --marker-color: rgba(15, 23, 42, 0.28);
+        --rail-line: rgba(15, 23, 42, 0.14);
+        --accent: #0d9488;
+        --status-green: #16a34a;
+        --status-text: #166534;
+        --say-hello-color: #0f172a;
+        --tag-bg: rgba(255, 255, 255, 0.22);
+        --tag-border: rgba(15, 23, 42, 0.12);
+      }
+
       *,
       *::before,
       *::after {
@@ -86,20 +152,106 @@
 
       body {
         background-color: var(--bg);
-        background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-        background-size: 22px 22px;
-        background-position: -1px -1px;
         color: var(--text-primary);
         font-family: var(--font-sans);
         font-size: 15px;
         line-height: 1.65;
         min-height: 100vh;
         transition:
-          background-color 0.2s ease,
-          color 0.2s ease;
+          background-color 0.25s ease,
+          color 0.25s ease;
       }
 
-      /* Cursor-reactive dot spotlight overlay */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        pointer-events: none;
+        background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+        background-size: 22px 22px;
+        background-position: -1px -1px;
+      }
+
+      .pond-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.6s ease, visibility 0.6s ease;
+      }
+
+      #pond-gl,
+      #pond-fx {
+        z-index: 1;
+      }
+
+      html[data-theme="pond"] .pond-canvas {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      html[data-theme="pond"] .dot-spotlight {
+        display: none;
+      }
+
+      html[data-theme="pond"] {
+        background: transparent;
+      }
+
+      html[data-theme="pond"] body {
+        background:
+          radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0) 24%),
+          radial-gradient(circle at 22% 82%, rgba(181, 218, 207, 0.28) 0%, rgba(181, 218, 207, 0) 26%),
+          linear-gradient(145deg, #f6fbfc 0%, #edf7f7 48%, #e3f1ed 100%);
+      }
+
+      html[data-theme="pond"] main.rail-frame,
+      html[data-theme="pond"] .section {
+        position: relative;
+        z-index: 10;
+        background: transparent;
+        text-shadow: 0 1px 6px rgba(242, 249, 251, 0.95), 0 0 14px rgba(255, 255, 255, 0.85);
+      }
+
+      html[data-theme="pond"] .site-header {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom-color: rgba(15, 23, 42, 0.09);
+        text-shadow: 0 1px 5px rgba(238, 245, 247, 0.72);
+      }
+
+      html[data-theme="pond"] .site-footer {
+        position: relative;
+        z-index: 10;
+        background: transparent;
+        text-shadow: 0 1px 6px rgba(238, 245, 247, 0.9), 0 0 12px rgba(255, 255, 255, 0.7);
+      }
+
+      html[data-theme="pond"] .status-line,
+      html[data-theme="pond"] .nested-item,
+      html[data-theme="pond"] .tool-pill,
+      html[data-theme="pond"] .action-link,
+      html[data-theme="pond"] .theme-toggle {
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      html[data-theme="pond"] a,
+      html[data-theme="pond"] button,
+      html[data-theme="pond"] [role="button"],
+      html[data-theme="pond"] #theme-toggle,
+      html[data-theme="pond"] #copy-email-btn,
+      html[data-theme="pond"] .exp-trigger,
+      html[data-theme="pond"] .nested-trigger {
+        position: relative;
+        z-index: 30;
+        pointer-events: auto;
+      }
+
       .dot-spotlight {
         position: fixed;
         inset: 0;
@@ -136,7 +288,23 @@
         cursor: pointer;
       }
 
-      /* Continuous 760px framed column with vertical 1px hairline rails */
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
       .rail-frame {
         position: relative;
         width: 100%;
@@ -147,9 +315,6 @@
         border-right: 1px solid var(--border);
       }
 
-      /* ==========================================================================
-         3. Sticky Top Navigation Bar
-         ========================================================================== */
       .site-header {
         position: sticky;
         top: 0;
@@ -168,7 +333,6 @@
         gap: 16px;
       }
 
-      /* Corner '+' intersection markers on header rails */
       .nav-inner::before,
       .nav-inner::after {
         content: "+";
@@ -198,11 +362,6 @@
         border-radius: 4px;
       }
 
-      .monogram:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 4px;
-      }
-
       .dot-matrix-logo {
         height: 18px;
         width: auto;
@@ -215,7 +374,8 @@
         transition: fill 0.2s ease;
       }
 
-      html[data-theme="light"] .dot-matrix-logo .dot-off {
+      html[data-theme="light"] .dot-matrix-logo .dot-off,
+      html[data-theme="pond"] .dot-matrix-logo .dot-off {
         fill: rgba(0, 0, 0, 0.1);
       }
 
@@ -264,12 +424,30 @@
         display: flex;
         align-items: center;
         gap: 20px;
+        position: relative;
       }
 
       .nav-links {
         display: flex;
         align-items: center;
         gap: 18px;
+      }
+
+      .nav-menu-toggle {
+        display: none;
+        width: 34px;
+        height: 34px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background-color: var(--surface);
+        color: var(--text-secondary);
+      }
+
+      .nav-menu-toggle svg {
+        width: 16px;
+        height: 16px;
       }
 
       .nav-link {
@@ -300,7 +478,6 @@
       .nav-link:focus-visible,
       .nav-link.is-active {
         color: var(--text-primary);
-        outline: none;
       }
 
       .nav-link.is-active::before {
@@ -333,19 +510,25 @@
       .theme-toggle svg {
         width: 16px;
         height: 16px;
-      }
-
-      html[data-theme="dark"] .icon-moon,
-      html[data-theme="light"] .icon-sun {
         display: none;
       }
 
-      /* ==========================================================================
-         4. Main Layout & Hero Section
-         ========================================================================== */
+      html[data-theme="dark"] .theme-toggle .icon-moon {
+        display: block;
+      }
+
+      html[data-theme="pond"] .theme-toggle .icon-pond {
+        display: block;
+        color: var(--accent);
+      }
+
+      html[data-theme="light"] .theme-toggle .icon-sun {
+        display: block;
+      }
+
       main.rail-frame {
         position: relative;
-        z-index: 1;
+        z-index: 2;
         padding-top: 68px;
         padding-bottom: 84px;
       }
@@ -369,8 +552,8 @@
         color: var(--greeting-color, #2dd4bf);
         font: inherit;
         letter-spacing: inherit;
-        padding: 0;
-        margin: 0;
+        padding: 0.14em 0;
+        margin: -0.14em 0;
         overflow: hidden;
         vertical-align: baseline;
         transition:
@@ -379,9 +562,8 @@
       }
 
       .greeting-btn:focus-visible {
-        outline: 2px solid var(--greeting-color, var(--accent));
+        outline-color: var(--greeting-color, var(--accent));
         outline-offset: 4px;
-        border-radius: 4px;
       }
 
       .greeting-word {
@@ -438,7 +620,6 @@
         margin-bottom: 24px;
       }
 
-      /* Interactive "Say hello!" trigger — underline-free, bold crisp white/dark */
       .say-hello-trigger {
         display: inline-flex;
         align-items: baseline;
@@ -447,25 +628,11 @@
         font-weight: 700;
         font-size: 1.1em;
         line-height: inherit;
-        text-decoration: none;
         border: none;
         background: transparent;
         padding: 0;
         margin: 0;
         cursor: pointer;
-      }
-
-      .say-hello-trigger:hover,
-      .say-hello-trigger:focus,
-      .say-hello-trigger:focus-visible {
-        text-decoration: none;
-        outline: none;
-      }
-
-      .say-hello-trigger:focus-visible {
-        outline: 2px solid var(--border-strong);
-        outline-offset: 3px;
-        border-radius: 4px;
       }
 
       .wave-hand {
@@ -553,9 +720,6 @@
         font-weight: 500;
       }
 
-      /* ==========================================================================
-         5. Editorial Sections & Hairline Row Lists
-         ========================================================================== */
       .section {
         position: relative;
         padding-top: 56px;
@@ -565,10 +729,13 @@
         padding-left: 32px;
         padding-right: 32px;
         border-top: 1px solid var(--border);
-        scroll-margin-top: 72px;
+        scroll-margin-top: 78px;
       }
 
-      /* Corner '+' intersection markers on section dividers */
+      #main {
+        scroll-margin-top: 78px;
+      }
+
       .section::before,
       .section::after {
         content: "+";
@@ -610,7 +777,6 @@
         letter-spacing: 0.01em;
       }
 
-      /* Precision 6px emerald dot anchor beside section headings */
       .section-heading::before {
         content: "";
         width: 6px;
@@ -647,9 +813,10 @@
         border-top: 1px solid var(--border);
       }
 
-      /* ==========================================================================
-         6. /experience Timeline Rail, Expandable Accordions & Nested Branch Lines
-         ========================================================================== */
+      .acc-h {
+        font: inherit;
+      }
+
       .timeline-rail {
         position: relative;
         padding-left: 26px;
@@ -671,7 +838,6 @@
         border-bottom: 1px solid var(--border);
       }
 
-      /* Milestone dots aligned on the timeline rail */
       .timeline-rail .exp-item::before,
       .timeline-rail .edu-block::before {
         content: "";
@@ -686,14 +852,13 @@
         z-index: 2;
       }
 
-      /* Active pulsing emerald milestone dot for PMJ Gems & Jewellers */
-      .timeline-rail .exp-item:first-child::before {
+      .timeline-rail .exp-item.is-current::before {
         background-color: var(--status-green);
         border-color: var(--status-green);
         box-shadow: 0 0 0 3px var(--bg);
       }
 
-      .timeline-rail .exp-item:first-child::after {
+      .timeline-rail .exp-item.is-current::after {
         content: "";
         position: absolute;
         left: -28px;
@@ -754,7 +919,7 @@
       .exp-badge-current {
         font-family: var(--font-mono);
         font-size: 0.72rem;
-        color: var(--status-green);
+        color: var(--status-text);
         background-color: rgba(34, 197, 94, 0.1);
         border: 1px solid rgba(34, 197, 94, 0.25);
         padding: 2px 8px;
@@ -770,8 +935,8 @@
         flex-shrink: 0;
       }
 
-      .exp-item.is-open > .exp-trigger .exp-chevron,
-      .nested-item.is-open > .nested-trigger .nested-chevron {
+      .is-open > .acc-h > .exp-trigger .exp-chevron,
+      .is-open > .acc-h > .nested-trigger .nested-chevron {
         transform: rotate(180deg);
       }
 
@@ -782,14 +947,22 @@
         transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      .exp-item.is-open > .exp-details,
-      .nested-item.is-open > .nested-details {
+      .is-open > .exp-details,
+      .is-open > .nested-details {
         grid-template-rows: 1fr;
       }
 
       .exp-details-inner,
       .nested-details-inner {
         overflow: hidden;
+        visibility: hidden;
+        transition: visibility 0s linear 0.26s;
+      }
+
+      .is-open > .exp-details > .exp-details-inner,
+      .is-open > .nested-details > .nested-details-inner {
+        visibility: inherit;
+        transition-delay: 0s;
       }
 
       .exp-details-content {
@@ -829,7 +1002,6 @@
         overflow: visible;
       }
 
-      /* Vertical branch rail for nested client projects */
       .nested-projects::before {
         content: "";
         position: absolute;
@@ -852,7 +1024,6 @@
         margin-top: 10px;
       }
 
-      /* L-shaped horizontal connector & 5px sub-dot into each nested project */
       .nested-item::before {
         content: "";
         position: absolute;
@@ -885,6 +1056,7 @@
         justify-content: space-between;
         gap: 12px;
         text-align: left;
+        border-radius: inherit;
         transition: background-color 0.16s ease;
       }
 
@@ -932,7 +1104,6 @@
         border-radius: 6px;
       }
 
-      /* Education Sub-Block on Timeline */
       .edu-block {
         position: relative;
         margin-top: 22px;
@@ -954,9 +1125,6 @@
         margin-bottom: 4px;
       }
 
-      /* ==========================================================================
-         7. /certifications & /contact Rows
-         ========================================================================== */
       .cert-row {
         display: flex;
         align-items: center;
@@ -1038,6 +1206,14 @@
         color: var(--text-muted);
       }
 
+      .contact-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
       .contact-value {
         display: inline-flex;
         align-items: center;
@@ -1053,10 +1229,17 @@
         opacity: 0.78;
       }
 
+      .contact-secondary {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 400;
+        color: var(--text-muted);
+      }
+
       .copied-pill {
         font-family: var(--font-mono);
         font-size: 0.72rem;
-        color: var(--status-green);
+        color: var(--status-text);
         background-color: rgba(34, 197, 94, 0.12);
         border: 1px solid rgba(34, 197, 94, 0.25);
         padding: 2px 8px;
@@ -1080,11 +1263,11 @@
         font-variant-numeric: tabular-nums;
         letter-spacing: 0.06em;
         color: var(--text-primary);
+        display: inline-block;
+        min-width: 5ch;
+        text-align: right;
       }
 
-      /* ==========================================================================
-         8. /tools Grouped Pill Badges with Inline SVG Brand Icons
-         ========================================================================== */
       .tools-groups {
         display: flex;
         flex-direction: column;
@@ -1124,24 +1307,12 @@
         background-color: var(--surface);
         border: 1px solid rgba(255, 255, 255, 0.12);
         border-radius: 8px;
-        transition:
-          border-color 0.18s ease,
-          background-color 0.18s ease,
-          transform 0.18s ease;
+        cursor: default;
       }
 
-      html[data-theme="light"] .tool-pill {
+      html[data-theme="light"] .tool-pill,
+      html[data-theme="pond"] .tool-pill {
         border-color: rgba(0, 0, 0, 0.12);
-      }
-
-      .tool-pill:hover {
-        border-color: rgba(255, 255, 255, 0.28);
-        background-color: var(--surface-hover);
-        transform: translateY(-1px);
-      }
-
-      html[data-theme="light"] .tool-pill:hover {
-        border-color: rgba(0, 0, 0, 0.28);
       }
 
       .tool-icon {
@@ -1159,12 +1330,12 @@
         display: block;
       }
 
-      /* Theme-aware contrast for lighter brand icons */
       .icon-d365-fo {
         color: #7dd3fc;
       }
 
-      html[data-theme="light"] .icon-d365-fo {
+      html[data-theme="light"] .icon-d365-fo,
+      html[data-theme="pond"] .icon-d365-fo {
         color: #0284c7;
       }
 
@@ -1172,7 +1343,8 @@
         color: #fbbf24;
       }
 
-      html[data-theme="light"] .icon-xrmtoolbox {
+      html[data-theme="light"] .icon-xrmtoolbox,
+      html[data-theme="pond"] .icon-xrmtoolbox {
         color: #d97706;
       }
 
@@ -1180,16 +1352,14 @@
         color: #ffda44;
       }
 
-      html[data-theme="light"] .icon-sql {
+      html[data-theme="light"] .icon-sql,
+      html[data-theme="pond"] .icon-sql {
         color: #ca8a04;
       }
 
-      /* ==========================================================================
-         9. Footer & Live IST Dot-Matrix Glitch Clock
-         ========================================================================== */
       .site-footer {
         position: relative;
-        z-index: 1;
+        z-index: 2;
         border-top: 1px solid var(--border);
         font-family: var(--font-mono);
         font-size: 0.76rem;
@@ -1206,7 +1376,6 @@
         flex-wrap: wrap;
       }
 
-      /* Corner '+' intersection markers on footer rails */
       .footer-inner::before,
       .footer-inner::after {
         content: "+";
@@ -1263,9 +1432,9 @@
 
       .ist-time {
         display: inline-block;
+        min-width: 8ch;
       }
 
-      .ist-time.is-ticking,
       .ist-clock:hover .ist-time {
         animation: ist-glitch-tick 180ms steps(2, end) forwards;
       }
@@ -1288,12 +1457,6 @@
         }
       }
 
-      .location-with-icon {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-      }
-
       .charminar-icon {
         width: 16px;
         height: 16px;
@@ -1302,9 +1465,6 @@
         vertical-align: middle;
       }
 
-      /* ==========================================================================
-         10. Responsive & Accessibility
-         ========================================================================== */
       @media (max-width: 640px) {
         .rail-frame {
           padding: 0 18px;
@@ -1312,6 +1472,32 @@
 
         .nav-links {
           display: none;
+          position: absolute;
+          top: 44px;
+          right: 0;
+          width: 190px;
+          padding: 8px;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 2px;
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          background-color: var(--surface);
+          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .nav-links.is-open {
+          display: flex;
+        }
+
+        .nav-menu-toggle {
+          display: inline-flex;
+        }
+
+        .nav-link {
+          width: 100%;
+          min-height: 40px;
+          padding: 8px 10px;
         }
 
         main.rail-frame {
@@ -1341,7 +1527,7 @@
           left: -20px;
         }
 
-        .timeline-rail .exp-item:first-child::after {
+        .timeline-rail .exp-item.is-current::after {
           left: -23px;
         }
 
@@ -1350,14 +1536,48 @@
           padding-bottom: 36px;
         }
 
-        .exp-trigger,
-        .nested-trigger,
+        .exp-trigger {
+          align-items: flex-start;
+          gap: 10px;
+        }
+
+        .exp-right {
+          gap: 8px;
+          padding-top: 2px;
+        }
+
+        .nested-trigger {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          align-items: start;
+          gap: 4px 10px;
+        }
+
+        .nested-right {
+          display: contents;
+        }
+
+        .nested-right > svg {
+          grid-column: 2;
+          grid-row: 1;
+          margin-top: 2px;
+        }
+
+        .nested-right > span {
+          grid-column: 1;
+          grid-row: 2;
+        }
+
         .edu-block,
         .simple-row,
         .cert-row {
           flex-direction: column;
           align-items: flex-start;
           gap: 6px;
+        }
+
+        .contact-actions {
+          justify-content: flex-start;
         }
 
         .row-meta {
@@ -1388,19 +1608,40 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
         .dot-spotlight {
           display: none;
         }
 
+        .pond-canvas {
+          transition: none;
+        }
+
         .status-dot-ping,
-        .timeline-rail .exp-item:first-child::after,
+        .timeline-rail .exp-item.is-current::after,
         .wave-hand.is-waving,
         .monogram:hover .dot-matrix-logo .dot-on,
         .monogram:focus-visible .dot-matrix-logo .dot-on,
         .ist-dot,
-        .ist-time.is-ticking,
         .ist-clock:hover .ist-time {
           animation: none;
+        }
+
+        .exp-details,
+        .nested-details,
+        .exp-chevron,
+        .nested-chevron,
+        .cert-ext-arrow,
+        .exp-details-inner,
+        .nested-details-inner {
+          transition: none;
+        }
+
+        .cert-row:hover .cert-ext-arrow {
+          transform: none;
         }
 
         .greeting-btn,
@@ -1414,6 +1655,18 @@
     </style>
   </head>
   <body>
+    <!-- Shared icon sprite -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-d365" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M15.805 11.322v4.889a2.54 2.54 0 0 1-1.643 2.374l-1.732.652a.507.507 0 0 1-.686-.475v-5.956l-3.392 1.239a1.015 1.015 0 0 0-.664.953v7.986c0 .705.7 1.195 1.363.953l10.161-3.713a2.535 2.535 0 0 0 1.666-2.382V7.696a2.54 2.54 0 0 1-1.666 2.381zm0-.532V9.323a2.54 2.54 0 0 0-1.645-2.375l-1.728-.65a.508.508 0 0 0-.686.475v4.59c0 .701-.695 1.191-1.355.956L3.795 9.963a1.015 1.015 0 0 1-.674-.956V1.015c0-.701.695-1.191 1.356-.955l14.718 5.256A2.54 2.54 0 0 1 20.83 7.21c-.136.861-1.05 2.128-1.79 2.398z"
+        />
+      </symbol>
+    </svg>
+
+    <canvas id="pond-gl" class="pond-canvas" aria-hidden="true"></canvas>
+    <canvas id="pond-fx" class="pond-canvas" aria-hidden="true"></canvas>
     <div class="dot-spotlight" id="dot-spotlight" aria-hidden="true"></div>
 
     <header class="site-header">
@@ -1493,7 +1746,7 @@
         </a>
 
         <div class="nav-right">
-          <nav class="nav-links" aria-label="Primary navigation">
+          <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
             <a href="#experience" class="nav-link">/experience</a>
             <a href="#certifications" class="nav-link">/certifications</a>
             <a href="#tools" class="nav-link">/tools</a>
@@ -1501,13 +1754,26 @@
           </nav>
 
           <button
+            id="nav-menu-toggle"
+            type="button"
+            class="nav-menu-toggle"
+            aria-controls="primary-nav"
+            aria-expanded="false"
+            aria-label="Open section navigation"
+            title="Section navigation"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+
+          <button
             id="theme-toggle"
             type="button"
             class="theme-toggle"
-            aria-label="Toggle dark and light theme"
-            title="Toggle theme"
+            aria-label="Theme: Dark mode. Switch to Koi Pond mode"
+            title="Dark mode — click for Koi Pond mode"
           >
-            <!-- Sun Icon (shown in dark mode) -->
             <svg
               class="icon-sun"
               viewBox="0 0 24 24"
@@ -1523,7 +1789,6 @@
                 d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
               ></path>
             </svg>
-            <!-- Moon Icon (shown in light mode) -->
             <svg
               class="icon-moon"
               viewBox="0 0 24 24"
@@ -1536,15 +1801,25 @@
             >
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
+            <svg
+              class="icon-pond"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="3"></circle>
+              <circle cx="12" cy="12" r="8"></circle>
+            </svg>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- ======================================================================
-         Main Editorial Column (Framed by Hairline Rails)
-         ====================================================================== -->
-    <main class="rail-frame">
+    <main class="rail-frame" id="main">
       <!-- 1. Hero / Intro -->
       <section aria-label="Introduction">
         <h1 class="hero-headline">
@@ -1552,17 +1827,16 @@
             id="greeting-btn"
             type="button"
             class="greeting-btn"
-            title="Telugu — Click to cycle greeting"
-            aria-label="Telugu greeting: నమస్కారం! Click to cycle languages"
+            title="Telugu — click to change greeting"
+            aria-label="Telugu greeting: నమస్కారం! — click to change greeting"
           >
-            <span id="greeting-word" class="greeting-word" aria-live="polite"
+            <span id="greeting-word" class="greeting-word" lang="te"
               >నమస్కారం!</span
             >
           </button>
           <span class="hero-name">I'm Sai Anumolu</span>
         </h1>
 
-        <!-- Offscreen width measurer matching hero headline font -->
         <span
           id="greeting-measurer"
           class="greeting-measurer"
@@ -1622,37 +1896,37 @@
 
         <div class="timeline-rail">
           <div class="row-list">
-            <!-- Row 1: PMJ Gems & Jewellers (Expandable) -->
-            <article class="exp-item" data-expandable>
-              <button type="button" class="exp-trigger" aria-expanded="false">
-                <div class="exp-left">
-                  <span class="exp-company"
-                    >PMJ Gems &amp; Jewellers Pvt Ltd</span
-                  >
-                  <span class="exp-role">Executive Software Engineering</span>
-                </div>
-                <div class="exp-right">
-                  <span class="exp-badge-current">Present</span>
-                  <svg
-                    class="exp-chevron"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </div>
-              </button>
+            <!-- PMJ Gems & Jewellers -->
+            <article class="exp-item is-current" data-expandable>
+              <h3 class="acc-h">
+                <button type="button" class="exp-trigger" aria-expanded="false">
+                  <span class="exp-left">
+                    <span class="exp-company"
+                      >PMJ Gems &amp; Jewellers Pvt Ltd</span
+                    >
+                    <span class="exp-role">Executive Software Engineering</span>
+                  </span>
+                  <span class="exp-right">
+                    <span class="exp-badge-current">Present</span>
+                    <svg
+                      class="exp-chevron"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </button>
+              </h3>
               <div class="exp-details">
                 <div class="exp-details-inner">
                   <div class="exp-details-content">
-                    <div class="exp-meta-line">
-                      Full-time · On-site
-                    </div>
+                    <div class="exp-meta-line">Full-time · On-site</div>
                     <ul class="exp-bullets">
                       <li>
                         Building and supporting enterprise software engineering
@@ -1671,29 +1945,31 @@
               </div>
             </article>
 
-            <!-- Row 2: iNotch (Expandable with Nested Client Projects) -->
+            <!-- iNotch -->
             <article class="exp-item" data-expandable>
-              <button type="button" class="exp-trigger" aria-expanded="false">
-                <div class="exp-left">
-                  <span class="exp-company">iNotch</span>
-                  <span class="exp-role">MS Dynamics CRM Developer</span>
-                </div>
-                <div class="exp-right">
-                  <span>Feb 2024 – Aug 2026</span>
-                  <svg
-                    class="exp-chevron"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </div>
-              </button>
+              <h3 class="acc-h">
+                <button type="button" class="exp-trigger" aria-expanded="false">
+                  <span class="exp-left">
+                    <span class="exp-company">iNotch</span>
+                    <span class="exp-role">MS Dynamics CRM Developer</span>
+                  </span>
+                  <span class="exp-right">
+                    <span>Feb 2024 – Aug 2026</span>
+                    <svg
+                      class="exp-chevron"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </button>
+              </h3>
               <div class="exp-details">
                 <div class="exp-details-inner">
                   <div class="exp-details-content">
@@ -1703,33 +1979,35 @@
                     <div class="nested-projects-header">Client Projects (3)</div>
 
                     <div class="nested-projects">
-                      <!-- Nested Project 1: DSG Customer Onboarding -->
+                      <!-- Project 1 -->
                       <div class="nested-item" data-nested-expandable>
-                        <button
-                          type="button"
-                          class="nested-trigger"
-                          aria-expanded="false"
-                        >
-                          <span class="nested-title"
-                            >DSG Customer Onboarding (Fidelity National
-                            Financial)</span
+                        <h4 class="acc-h">
+                          <button
+                            type="button"
+                            class="nested-trigger"
+                            aria-expanded="false"
                           >
-                          <span class="nested-right">
-                            <span>Mar 2025 – Aug 2026</span>
-                            <svg
-                              class="nested-chevron"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="2"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
+                            <span class="nested-title"
+                              >DSG Customer Onboarding (Fidelity National
+                              Financial)</span
                             >
-                              <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                          </span>
-                        </button>
+                            <span class="nested-right">
+                              <span>Mar 2025 – Aug 2026</span>
+                              <svg
+                                class="nested-chevron"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                              </svg>
+                            </span>
+                          </button>
+                        </h4>
                         <div class="nested-details">
                           <div class="nested-details-inner">
                             <div class="nested-details-content">
@@ -1745,9 +2023,7 @@
                               Pages, and features like Verify to Fly and Offer
                               Compensation.
                               <div class="project-tags">
-                                <span class="project-tag"
-                                  >Dynamics 365 CRM</span
-                                >
+                                <span class="project-tag">Dynamics 365 CRM</span>
                                 <span class="project-tag">Power Apps</span>
                                 <span class="project-tag">Power Automate</span>
                                 <span class="project-tag">Power Pages</span>
@@ -1761,30 +2037,32 @@
                         </div>
                       </div>
 
-                      <!-- Nested Project 2: Records Center (UST) -->
+                      <!-- Project 2 -->
                       <div class="nested-item" data-nested-expandable>
-                        <button
-                          type="button"
-                          class="nested-trigger"
-                          aria-expanded="false"
-                        >
-                          <span class="nested-title">Records Center (UST)</span>
-                          <span class="nested-right">
-                            <span>May 2024 – Mar 2025</span>
-                            <svg
-                              class="nested-chevron"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="2"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
-                            >
-                              <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                          </span>
-                        </button>
+                        <h4 class="acc-h">
+                          <button
+                            type="button"
+                            class="nested-trigger"
+                            aria-expanded="false"
+                          >
+                            <span class="nested-title">Records Center (UST)</span>
+                            <span class="nested-right">
+                              <span>May 2024 – Mar 2025</span>
+                              <svg
+                                class="nested-chevron"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                              </svg>
+                            </span>
+                          </button>
+                        </h4>
                         <div class="nested-details">
                           <div class="nested-details-inner">
                             <div class="nested-details-content">
@@ -1797,9 +2075,7 @@
                               also created functional design docs, user guides,
                               and unit test cases.
                               <div class="project-tags">
-                                <span class="project-tag"
-                                  >Dynamics 365 CRM</span
-                                >
+                                <span class="project-tag">Dynamics 365 CRM</span>
                                 <span class="project-tag">Plugins</span>
                                 <span class="project-tag">JavaScript</span>
                                 <span class="project-tag">Workflows</span>
@@ -1814,32 +2090,34 @@
                         </div>
                       </div>
 
-                      <!-- Nested Project 3: Done Deals (Southwestern Airways) -->
+                      <!-- Project 3 -->
                       <div class="nested-item" data-nested-expandable>
-                        <button
-                          type="button"
-                          class="nested-trigger"
-                          aria-expanded="false"
-                        >
-                          <span class="nested-title"
-                            >Done Deals (Southwestern Airways)</span
+                        <h4 class="acc-h">
+                          <button
+                            type="button"
+                            class="nested-trigger"
+                            aria-expanded="false"
                           >
-                          <span class="nested-right">
-                            <span>Feb 2024 – Apr 2024</span>
-                            <svg
-                              class="nested-chevron"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="2"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              aria-hidden="true"
+                            <span class="nested-title"
+                              >Done Deals (Southwestern Airways)</span
                             >
-                              <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                          </span>
-                        </button>
+                            <span class="nested-right">
+                              <span>Feb 2024 – Apr 2024</span>
+                              <svg
+                                class="nested-chevron"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                              </svg>
+                            </span>
+                          </button>
+                        </h4>
                         <div class="nested-details">
                           <div class="nested-details-inner">
                             <div class="nested-details-content">
@@ -1849,9 +2127,7 @@
                               Automate, SQL validation, security configuration,
                               testing, and debugging.
                               <div class="project-tags">
-                                <span class="project-tag"
-                                  >Dynamics 365 CRM</span
-                                >
+                                <span class="project-tag">Dynamics 365 CRM</span>
                                 <span class="project-tag">JavaScript</span>
                                 <span class="project-tag">Workflows</span>
                                 <span class="project-tag">Power Automate</span>
@@ -1868,16 +2144,12 @@
             </article>
           </div>
 
-          <!-- Education Sub-Block -->
+          <!-- Education -->
           <div class="edu-block">
             <div class="exp-left">
               <span class="edu-label">Education</span>
-              <span class="exp-company"
-                >Malla Reddy Engineering College (MREC)</span
-              >
-              <span class="exp-role"
-                >BTech in Computer Science and Engineering</span
-              >
+              <span class="exp-company">Malla Reddy Engineering College (MREC)</span>
+              <span class="exp-role">BTech in Computer Science and Engineering</span>
             </div>
             <div class="exp-right">
               <span>May 2024</span>
@@ -1907,9 +2179,7 @@
             aria-label="Open PL-900: Microsoft Power Platform Fundamentals certificate PDF in a new tab"
           >
             <div class="row-main">
-              <span class="row-title"
-                >PL-900: Microsoft Power Platform Fundamentals</span
-              >
+              <span class="row-title">PL-900: Microsoft Power Platform Fundamentals</span>
               <span class="row-sub">Microsoft</span>
             </div>
             <span class="cert-meta-wrap">
@@ -1926,9 +2196,7 @@
             aria-label="Open MB-910: Microsoft Dynamics 365 Fundamentals (CRM) certificate PDF in a new tab"
           >
             <div class="row-main">
-              <span class="row-title"
-                >MB-910: Microsoft Dynamics 365 Fundamentals (CRM)</span
-              >
+              <span class="row-title">MB-910: Microsoft Dynamics 365 Fundamentals (CRM)</span>
               <span class="row-sub">Microsoft</span>
             </div>
             <span class="cert-meta-wrap">
@@ -1945,9 +2213,7 @@
             aria-label="Open Microsoft Certified: Azure Fundamentals certificate PDF in a new tab"
           >
             <div class="row-main">
-              <span class="row-title"
-                >Microsoft Certified: Azure Fundamentals</span
-              >
+              <span class="row-title">Microsoft Certified: Azure Fundamentals</span>
               <span class="row-sub">Microsoft · Issued May 7, 2023</span>
             </div>
             <span class="cert-meta-wrap">
@@ -1990,23 +2256,13 @@
             <div class="tools-list">
               <span class="tool-pill">
                 <span class="tool-icon" style="color: #3b9cf5">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      fill="currentColor"
-                      d="M15.805 11.322v4.889a2.54 2.54 0 0 1-1.643 2.374l-1.732.652a.507.507 0 0 1-.686-.475v-5.956l-3.392 1.239a1.015 1.015 0 0 0-.664.953v7.986c0 .705.7 1.195 1.363.953l10.161-3.713a2.535 2.535 0 0 0 1.666-2.382V7.696a2.54 2.54 0 0 1-1.666 2.381zm0-.532V9.323a2.54 2.54 0 0 0-1.645-2.375l-1.728-.65a.508.508 0 0 0-.686.475v4.59c0 .701-.695 1.191-1.355.956L3.795 9.963a1.015 1.015 0 0 1-.674-.956V1.015c0-.701.695-1.191 1.356-.955l14.718 5.256A2.54 2.54 0 0 1 20.83 7.21c-.136.861-1.05 2.128-1.79 2.398z"
-                    />
-                  </svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-d365" /></svg>
                 </span>
                 Dynamics 365 CRM
               </span>
               <span class="tool-pill">
                 <span class="tool-icon icon-d365-fo">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      fill="currentColor"
-                      d="M15.805 11.322v4.889a2.54 2.54 0 0 1-1.643 2.374l-1.732.652a.507.507 0 0 1-.686-.475v-5.956l-3.392 1.239a1.015 1.015 0 0 0-.664.953v7.986c0 .705.7 1.195 1.363.953l10.161-3.713a2.535 2.535 0 0 0 1.666-2.382V7.696a2.54 2.54 0 0 1-1.666 2.381zm0-.532V9.323a2.54 2.54 0 0 0-1.645-2.375l-1.728-.65a.508.508 0 0 0-.686.475v4.59c0 .701-.695 1.191-1.355.956L3.795 9.963a1.015 1.015 0 0 1-.674-.956V1.015c0-.701.695-1.191 1.356-.955l14.718 5.256A2.54 2.54 0 0 1 20.83 7.21c-.136.861-1.05 2.128-1.79 2.398z"
-                    />
-                  </svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-d365" /></svg>
                 </span>
                 Dynamics 365 F&amp;O
               </span>
@@ -2084,107 +2340,41 @@
             <div class="tools-list">
               <span class="tool-pill">
                 <span class="tool-icon">
-                  <svg
-                    aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 128 128"
-                  >
-                    <path
-                      fill="#9B4F96"
-                      d="M115.4 30.7L67.1 2.9c-.8-.5-1.9-.7-3.1-.7-1.2 0-2.3.3-3.1.7l-48 27.9c-1.7 1-2.9 3.5-2.9 5.4v55.7c0 1.1.2 2.4 1 3.5l106.8-62c-.6-1.2-1.5-2.1-2.4-2.7z"
-                    />
-                    <path
-                      fill="#68217A"
-                      d="M10.7 95.3c.5.8 1.2 1.5 1.9 1.9l48.2 27.9c.8.5 1.9.7 3.1.7 1.2 0 2.3-.3 3.1-.7l48-27.9c1.7-1 2.9-3.5 2.9-5.4V36.1c0-.9-.1-1.9-.6-2.8l-106.6 62z"
-                    />
-                    <path
-                      fill="#fff"
-                      d="M85.3 76.1C81.1 83.5 73.1 88.5 64 88.5c-13.5 0-24.5-11-24.5-24.5s11-24.5 24.5-24.5c9.1 0 17.1 5 21.3 12.5l13-7.5c-6.8-11.9-19.6-20-34.3-20-21.8 0-39.5 17.7-39.5 39.5s17.7 39.5 39.5 39.5c14.6 0 27.4-8 34.2-19.8l-12.9-7.6zM97 66.2l.9-4.3h-4.2v-4.7h5.1L100 51h4.9l-1.2 6.1h3.8l1.2-6.1h4.8l-1.2 6.1h2.4v4.7h-3.3l-.9 4.3h4.2v4.7h-5.1l-1.2 6h-4.9l1.2-6h-3.8l-1.2 6h-4.8l1.2-6h-2.4v-4.7H97zm4.8 0h3.8l.9-4.3h-3.8l-.9 4.3z"
-                    />
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+                    <path fill="#9B4F96" d="M115.4 30.7L67.1 2.9c-.8-.5-1.9-.7-3.1-.7-1.2 0-2.3.3-3.1.7l-48 27.9c-1.7 1-2.9 3.5-2.9 5.4v55.7c0 1.1.2 2.4 1 3.5l106.8-62c-.6-1.2-1.5-2.1-2.4-2.7z" />
+                    <path fill="#68217A" d="M10.7 95.3c.5.8 1.2 1.5 1.9 1.9l48.2 27.9c.8.5 1.9.7 3.1.7 1.2 0 2.3-.3 3.1-.7l48-27.9c1.7-1 2.9-3.5 2.9-5.4V36.1c0-.9-.1-1.9-.6-2.8l-106.6 62z" />
+                    <path fill="#fff" d="M85.3 76.1C81.1 83.5 73.1 88.5 64 88.5c-13.5 0-24.5-11-24.5-24.5s11-24.5 24.5-24.5c9.1 0 17.1 5 21.3 12.5l13-7.5c-6.8-11.9-19.6-20-34.3-20-21.8 0-39.5 17.7-39.5 39.5s17.7 39.5 39.5 39.5c14.6 0 27.4-8 34.2-19.8l-12.9-7.6zM97 66.2l.9-4.3h-4.2v-4.7h5.1L100 51h4.9l-1.2 6.1h3.8l1.2-6.1h4.8l-1.2 6.1h2.4v4.7h-3.3l-.9 4.3h4.2v4.7h-5.1l-1.2 6h-4.9l1.2-6h-3.8l-1.2 6h-4.8l1.2-6h-2.4v-4.7H97zm4.8 0h3.8l.9-4.3h-3.8l-.9 4.3z" />
                   </svg>
                 </span>
                 C#
               </span>
               <span class="tool-pill">
                 <span class="tool-icon">
-                  <svg
-                    aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 128 128"
-                  >
-                    <path
-                      fill="#F0DB4F"
-                      d="M1.408 1.408h125.184v125.185H1.408z"
-                    />
-                    <path
-                      fill="#323330"
-                      d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149-1.713 3.558-6.152 3.117-8.175 2.427-2.059-1.012-3.106-2.451-4.319-4.485-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901 4.462 2.678 10.459 3.499 16.731 2.059 4.082-1.189 7.604-3.652 9.448-7.401 2.666-4.915 2.094-10.864 2.07-17.444.06-10.735.001-21.468.001-32.237z"
-                    />
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+                    <path fill="#F0DB4F" d="M1.408 1.408h125.184v125.185H1.408z" />
+                    <path fill="#323330" d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149-1.713 3.558-6.152 3.117-8.175 2.427-2.059-1.012-3.106-2.451-4.319-4.485-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901 4.462 2.678 10.459 3.499 16.731 2.059 4.082-1.189 7.604-3.652 9.448-7.401 2.666-4.915 2.094-10.864 2.07-17.444.06-10.735.001-21.468.001-32.237z" />
                   </svg>
                 </span>
                 JavaScript
               </span>
               <span class="tool-pill">
                 <span class="tool-icon">
-                  <svg
-                    aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 128 128"
-                  >
-                    <linearGradient
-                      id="python-original-a"
-                      gradientUnits="userSpaceOnUse"
-                      x1="70.252"
-                      y1="1237.476"
-                      x2="170.659"
-                      y2="1151.089"
-                      gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"
-                    >
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+                    <linearGradient id="python-original-a" gradientUnits="userSpaceOnUse" x1="70.252" y1="1237.476" x2="170.659" y2="1151.089" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)">
                       <stop offset="0" stop-color="#5A9FD4" />
                       <stop offset="1" stop-color="#306998" />
                     </linearGradient>
-                    <linearGradient
-                      id="python-original-b"
-                      gradientUnits="userSpaceOnUse"
-                      x1="209.474"
-                      y1="1098.811"
-                      x2="173.62"
-                      y2="1149.537"
-                      gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"
-                    >
+                    <linearGradient id="python-original-b" gradientUnits="userSpaceOnUse" x1="209.474" y1="1098.811" x2="173.62" y2="1149.537" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)">
                       <stop offset="0" stop-color="#FFD43B" />
                       <stop offset="1" stop-color="#FFE873" />
                     </linearGradient>
-                    <path
-                      fill="url(#python-original-a)"
-                      d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z"
-                      transform="translate(0 10.26)"
-                    />
-                    <path
-                      fill="url(#python-original-b)"
-                      d="M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z"
-                      transform="translate(0 10.26)"
-                    />
-                    <radialGradient
-                      id="python-original-c"
-                      cx="1825.678"
-                      cy="444.45"
-                      r="26.743"
-                      gradientTransform="matrix(0 -.24 -1.055 0 532.979 557.576)"
-                      gradientUnits="userSpaceOnUse"
-                    >
-                      <stop
-                        offset="0"
-                        stop-color="#B8B8B8"
-                        stop-opacity=".498"
-                      />
+                    <path fill="url(#python-original-a)" d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z" transform="translate(0 10.26)" />
+                    <path fill="url(#python-original-b)" d="M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z" transform="translate(0 10.26)" />
+                    <radialGradient id="python-original-c" cx="1825.678" cy="444.45" r="26.743" gradientTransform="matrix(0 -.24 -1.055 0 532.979 557.576)" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="#B8B8B8" stop-opacity=".498" />
                       <stop offset="1" stop-color="#7F7F7F" stop-opacity="0" />
                     </radialGradient>
-                    <path
-                      opacity=".444"
-                      fill="url(#python-original-c)"
-                      d="M97.309 119.597c0 3.543-14.816 6.416-33.091 6.416-18.276 0-33.092-2.873-33.092-6.416 0-3.544 14.815-6.417 33.092-6.417 18.275 0 33.091 2.872 33.091 6.417z"
-                    />
+                    <path opacity=".444" fill="url(#python-original-c)" d="M97.309 119.597c0 3.543-14.816 6.416-33.091 6.416-18.276 0-33.092-2.873-33.092-6.416 0-3.544 14.815-6.417 33.092-6.417 18.275 0 33.091 2.872 33.091 6.417z" />
                   </svg>
                 </span>
                 Python
@@ -2196,13 +2386,7 @@
                       fill="currentColor"
                       d="M8.562 15.256A21.2 21.2 0 0 0 16 16.449a21.2 21.2 0 0 0 7.438-1.194c1.864-.727 2.525-1.535 2.525-2V9.7a10.4 10.4 0 0 1-2.084 1.076A22.3 22.3 0 0 1 16 12.078a22.4 22.4 0 0 1-7.879-1.3A10.3 10.3 0 0 1 6.037 9.7v3.55c0 .474.663 1.278 2.525 2.006m0 6.705a15.6 15.6 0 0 0 2.6.741a25 25 0 0 0 4.838.453a25 25 0 0 0 4.838-.452a15.6 15.6 0 0 0 2.6-.741c1.864-.727 2.525-1.535 2.525-2v-3.39a10.7 10.7 0 0 1-1.692.825A23.5 23.5 0 0 1 16 18.74a23.5 23.5 0 0 1-8.271-1.348a11 11 0 0 1-1.692-.825v3.393c0 .466.663 1.271 2.525 2.001M16 30c5.5 0 9.963-1.744 9.963-3.894v-2.837a10.5 10.5 0 0 1-1.535.762l-.157.063A23.5 23.5 0 0 1 16 25.445a23.4 23.4 0 0 1-8.271-1.351l-.157-.063a10.5 10.5 0 0 1-1.535-.762v2.837C6.037 28.256 10.5 30 16 30"
                     />
-                    <ellipse
-                      cx="16"
-                      cy="5.894"
-                      fill="currentColor"
-                      rx="9.963"
-                      ry="3.894"
-                    />
+                    <ellipse cx="16" cy="5.894" fill="currentColor" rx="9.963" ry="3.894" />
                   </svg>
                 </span>
                 SQL
@@ -2220,62 +2404,24 @@
               </span>
               <span class="tool-pill">
                 <span class="tool-icon">
-                  <svg
-                    aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 128 128"
-                  >
-                    <path
-                      fill="#E44D26"
-                      d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z"
-                    />
-                    <path
-                      fill="#F16529"
-                      d="M64 116.8l36.378-10.086 8.559-95.878H64z"
-                    />
-                    <path
-                      fill="#EBEBEB"
-                      d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z"
-                    />
-                    <path
-                      fill="#fff"
-                      d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z"
-                    />
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+                    <path fill="#E44D26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z" />
+                    <path fill="#F16529" d="M64 116.8l36.378-10.086 8.559-95.878H64z" />
+                    <path fill="#EBEBEB" d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z" />
+                    <path fill="#fff" d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z" />
                   </svg>
                 </span>
                 HTML
               </span>
               <span class="tool-pill">
                 <span class="tool-icon">
-                  <svg
-                    aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 128 128"
-                  >
-                    <path
-                      fill="#1572B6"
-                      d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z"
-                    />
-                    <path
-                      fill="#33A9DC"
-                      d="M64.001 117.062l36.559-10.136 8.601-96.354h-45.16v106.49z"
-                    />
-                    <path
-                      fill="#fff"
-                      d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z"
-                    />
-                    <path
-                      fill="#EBEBEB"
-                      d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z"
-                    />
-                    <path
-                      fill="#fff"
-                      d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z"
-                    />
-                    <path
-                      fill="#EBEBEB"
-                      d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711h34.646zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711h16.447z"
-                    />
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+                    <path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z" />
+                    <path fill="#33A9DC" d="M64.001 117.062l36.559-10.136 8.601-96.354h-45.16v106.49z" />
+                    <path fill="#fff" d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z" />
+                    <path fill="#EBEBEB" d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z" />
+                    <path fill="#fff" d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z" />
+                    <path fill="#EBEBEB" d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711h34.646zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711h16.447z" />
                   </svg>
                 </span>
                 CSS
@@ -2294,17 +2440,24 @@
         <div class="row-list">
           <div class="simple-row">
             <span class="contact-label">Email</span>
-            <button
-              id="copy-email-btn"
-              type="button"
-              class="contact-value"
-              title="Click to copy email address"
-            >
-              <span id="copied-pill" class="copied-pill" aria-live="polite"
-                >Copied!</span
+            <span class="contact-actions">
+              <button
+                id="copy-email-btn"
+                type="button"
+                class="contact-value"
+                title="Click to copy email address"
+                aria-label="Copy email address saianumolu7@gmail.com"
               >
-              <span>saianumolu7@gmail.com</span>
-            </button>
+                <span id="copied-pill" class="copied-pill" aria-hidden="true">Copied!</span>
+                <span>saianumolu7@gmail.com</span>
+              </button>
+              <a
+                href="mailto:saianumolu7@gmail.com"
+                class="contact-value contact-secondary"
+                >open in mail ↗</a
+              >
+              <span id="copy-status" class="sr-only" role="status"></span>
+            </span>
           </div>
 
           <div class="simple-row">
@@ -2359,103 +2512,141 @@
             </a>
           </div>
 
-          <div class="simple-row">
+          <div class="simple-row" id="visitor-row">
             <span class="contact-label">Visitors</span>
-            <span
-              id="visitor-count"
-              class="contact-value visitor-count"
-              aria-live="polite"
-              >00001</span
-            >
+            <span id="visitor-count" class="contact-value visitor-count">00001</span>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- ======================================================================
-         Footer
-         ====================================================================== -->
     <footer class="site-footer">
       <div class="rail-frame footer-inner">
         <span>© 2026 Sai Anumolu</span>
-        <span class="ist-clock" aria-label="Live Indian Standard Time">
+        <span class="ist-clock">
           <span class="ist-dot" aria-hidden="true"></span>
           <span>IST · <span id="ist-time" class="ist-time">--:--:--</span></span>
         </span>
       </div>
     </footer>
 
-    <!-- ======================================================================
-         Vanilla JavaScript (Zero External Dependencies)
-         ====================================================================== -->
     <script>
       (function () {
         "use strict";
 
         const root = document.documentElement;
+        let motionQuery =
+          window.matchMedia
+            ? window.matchMedia("(prefers-reduced-motion: reduce)")
+            : null;
+        let prefersReducedMotion = Boolean(motionQuery && motionQuery.matches);
 
-        /* --------------------------------------------------------------------
-           1. Theme Persistence & Toggle (Safe for Sandboxed Iframes)
-           -------------------------------------------------------------------- */
+        /* 1. Theme & Koi Pond cycle: dark -> pond -> light -> dark */
+        const THEMES = ["dark", "pond", "light"];
+        const THEME_META = {
+          dark: {
+            title: "Dark mode — click for Koi Pond mode",
+            label: "Theme: Dark mode. Switch to Koi Pond mode",
+          },
+          pond: {
+            title: "Koi Pond mode — click for Light mode",
+            label: "Theme: Koi Pond mode. Switch to Light mode",
+          },
+          light: {
+            title: "Light mode — click for Dark mode",
+            label: "Theme: Light mode. Switch to Dark mode",
+          },
+        };
+
         let applyGreetingColor = null;
-
-        try {
-          const savedTheme = localStorage.getItem("sa-portfolio-theme");
-          if (savedTheme === "light" || savedTheme === "dark") {
-            root.setAttribute("data-theme", savedTheme);
-          }
-        } catch (err) {
-          // Ignore storage errors in restricted preview iframes
-        }
+        let setPondActive = function () {};
 
         const themeToggleBtn = document.getElementById("theme-toggle");
+        const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+        function syncThemeColor(theme) {
+          if (!themeColorMeta) return;
+          const colors = {
+            dark: "#09090b",
+            light: "#fafafa",
+            pond: "#eaf5f8",
+          };
+          themeColorMeta.setAttribute("content", colors[theme] || colors.dark);
+        }
+
+        function syncThemeUI(theme) {
+          const meta = THEME_META[theme] || THEME_META.dark;
+          if (themeToggleBtn) {
+            themeToggleBtn.setAttribute("title", meta.title);
+            themeToggleBtn.setAttribute("aria-label", meta.label);
+          }
+          syncThemeColor(theme);
+          setPondActive(theme === "pond");
+          if (typeof applyGreetingColor === "function") applyGreetingColor();
+        }
+
         if (themeToggleBtn) {
           themeToggleBtn.addEventListener("click", function () {
-            const current =
-              root.getAttribute("data-theme") === "light" ? "light" : "dark";
-            const next = current === "dark" ? "light" : "dark";
+            const cur = root.getAttribute("data-theme") || "dark";
+            const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
             root.setAttribute("data-theme", next);
             try {
               localStorage.setItem("sa-portfolio-theme", next);
-            } catch (err) {
-              // Ignore storage errors
-            }
-            if (typeof applyGreetingColor === "function") {
-              applyGreetingColor();
-            }
+            } catch (err) {}
+            syncThemeUI(next);
           });
         }
 
-        /* --------------------------------------------------------------------
-           2. Sequential Single-Element Multi-Language Greeting Cycle
-           -------------------------------------------------------------------- */
+        const systemThemeQuery =
+          window.matchMedia
+            ? window.matchMedia("(prefers-color-scheme: light)")
+            : null;
+
+        if (systemThemeQuery) {
+          const applySystemTheme = function (event) {
+            let savedTheme = null;
+            try {
+              savedTheme = localStorage.getItem("sa-portfolio-theme");
+            } catch (err) {}
+            if (savedTheme === "light" || savedTheme === "dark" || savedTheme === "pond") {
+              return;
+            }
+            const next = event.matches ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            syncThemeUI(next);
+          };
+
+          if (typeof systemThemeQuery.addEventListener === "function") {
+            systemThemeQuery.addEventListener("change", applySystemTheme);
+          } else if (typeof systemThemeQuery.addListener === "function") {
+            systemThemeQuery.addListener(applySystemTheme);
+          }
+        }
+
+        if (motionQuery) {
+          const applyMotionPreference = function (event) {
+            prefersReducedMotion = Boolean(event.matches);
+            const theme = root.getAttribute("data-theme") || "dark";
+            if (typeof setPondActive === "function") {
+              setPondActive(theme === "pond");
+            }
+          };
+
+          if (typeof motionQuery.addEventListener === "function") {
+            motionQuery.addEventListener("change", applyMotionPreference);
+          } else if (typeof motionQuery.addListener === "function") {
+            motionQuery.addListener(applyMotionPreference);
+          }
+        }
+
+        /* 2. Greeting cycle (auto-cycles one full pass, then stops; click still works) */
         const greetings = [
-          {
-            text: "నమస్కారం!",
-            lang: "Telugu",
-            dark: "#2dd4bf",
-            light: "#0d9488",
-          },
-          {
-            text: "Hello!",
-            lang: "English",
-            dark: "#34d399",
-            light: "#059669",
-          },
-          { text: "नमस्ते!", lang: "Hindi", dark: "#fb923c", light: "#ea580c" },
-          {
-            text: "こんにちは!",
-            lang: "Japanese",
-            dark: "#f472b6",
-            light: "#be185d",
-          },
-          {
-            text: "Bonjour!",
-            lang: "French",
-            dark: "#60a5fa",
-            light: "#2563eb",
-          },
-          { text: "Hola!", lang: "Spanish", dark: "#ec4899", light: "#db2777" },
+          { text: "నమస్కారం!", lang: "Telugu", code: "te", dark: "#2dd4bf", light: "#0d9488" },
+          { text: "Hello!", lang: "English", code: "en", dark: "#34d399", light: "#059669" },
+          { text: "नमस्ते!", lang: "Hindi", code: "hi", dark: "#fb923c", light: "#ea580c" },
+          { text: "こんにちは!", lang: "Japanese", code: "ja", dark: "#f472b6", light: "#be185d" },
+          { text: "Bonjour!", lang: "French", code: "fr", dark: "#60a5fa", light: "#2563eb" },
+          { text: "¡Hola!", lang: "Spanish", code: "es", dark: "#ec4899", light: "#db2777" },
         ];
 
         const greetingBtn = document.getElementById("greeting-btn");
@@ -2467,6 +2658,7 @@
           let cycleTimer = null;
           let isPaused = false;
           let isTransitioning = false;
+          let autoAdvances = 0;
 
           const INTERVAL_MS = 3200;
           const OUTGOING_MS = 180;
@@ -2474,16 +2666,16 @@
 
           applyGreetingColor = function () {
             const item = greetings[currentIndex];
-            const isLight = root.getAttribute("data-theme") === "light";
-            const color = isLight ? item.light : item.dark;
-            greetingBtn.style.setProperty("--greeting-color", color);
+            const isDark = root.getAttribute("data-theme") === "dark";
+            greetingBtn.style.setProperty(
+              "--greeting-color",
+              isDark ? item.dark : item.light,
+            );
           };
 
           function measureWidth(text) {
             greetingMeasurer.textContent = text;
-            return (
-              Math.ceil(greetingMeasurer.getBoundingClientRect().width) + 4
-            );
+            return Math.ceil(greetingMeasurer.getBoundingClientRect().width) + 4;
           }
 
           function syncWidth() {
@@ -2507,17 +2699,15 @@
 
               currentIndex = nextIndex;
               greetingWord.textContent = nextItem.text;
+              greetingWord.setAttribute("lang", nextItem.code);
               applyGreetingColor();
               greetingBtn.setAttribute(
                 "title",
-                nextItem.lang + " — Click to cycle greeting",
+                nextItem.lang + " — click to change greeting",
               );
               greetingBtn.setAttribute(
                 "aria-label",
-                nextItem.lang +
-                  " greeting: " +
-                  nextItem.text +
-                  " Click to cycle languages",
+                nextItem.lang + " greeting: " + nextItem.text + " — click to change greeting",
               );
               greetingBtn.style.width = measureWidth(nextItem.text) + "px";
 
@@ -2526,7 +2716,6 @@
               requestAnimationFrame(function () {
                 greetingWord.classList.remove("is-pre-enter");
                 greetingWord.classList.add("is-incoming");
-
                 setTimeout(function () {
                   isTransitioning = false;
                 }, INCOMING_MS);
@@ -2534,31 +2723,29 @@
             }, OUTGOING_MS);
           }
 
-          function startTimer() {
+          function stopTimer() {
             if (cycleTimer) clearInterval(cycleTimer);
+            cycleTimer = null;
+          }
+
+          function startTimer() {
+            stopTimer();
             cycleTimer = setInterval(function () {
-              if (!isPaused) {
-                advanceGreeting();
-              }
+              if (isPaused) return;
+              advanceGreeting();
+              autoAdvances++;
+              if (autoAdvances >= greetings.length - 1) stopTimer();
             }, INTERVAL_MS);
           }
 
-          greetingBtn.addEventListener("mouseenter", function () {
-            isPaused = true;
-          });
-          greetingBtn.addEventListener("mouseleave", function () {
-            isPaused = false;
-          });
-          greetingBtn.addEventListener("focus", function () {
-            isPaused = true;
-          });
-          greetingBtn.addEventListener("blur", function () {
-            isPaused = false;
-          });
+          greetingBtn.addEventListener("mouseenter", function () { isPaused = true; });
+          greetingBtn.addEventListener("mouseleave", function () { isPaused = false; });
+          greetingBtn.addEventListener("focus", function () { isPaused = true; });
+          greetingBtn.addEventListener("blur", function () { isPaused = false; });
 
           greetingBtn.addEventListener("click", function () {
             advanceGreeting();
-            startTimer();
+            if (cycleTimer) startTimer();
           });
 
           window.addEventListener("resize", syncWidth);
@@ -2566,116 +2753,160 @@
             document.fonts.ready.then(syncWidth);
           }
 
+          if (motionQuery) {
+            const applyGreetingMotion = function (event) {
+              if (event.matches) {
+                stopTimer();
+              } else if (autoAdvances < greetings.length - 1) {
+                startTimer();
+              }
+            };
+
+            if (typeof motionQuery.addEventListener === "function") {
+              motionQuery.addEventListener("change", applyGreetingMotion);
+            } else if (typeof motionQuery.addListener === "function") {
+              motionQuery.addListener(applyGreetingMotion);
+            }
+          }
+
           applyGreetingColor();
           syncWidth();
-          startTimer();
+          if (!prefersReducedMotion) startTimer();
         }
 
-        /* --------------------------------------------------------------------
-           3. Expandable Experience Rows & Nested Client Project Accordions
-           -------------------------------------------------------------------- */
-        const expandableItems = document.querySelectorAll("[data-expandable]");
-        expandableItems.forEach(function (item) {
-          const trigger = item.querySelector(":scope > .exp-trigger");
-          if (!trigger) return;
+        /* 3. Accordions */
+        let panelUid = 0;
 
-          trigger.addEventListener("click", function () {
-            const isOpen = item.classList.toggle("is-open");
-            trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        function bindAccordion(itemSel, triggerSel, panelSel) {
+          document.querySelectorAll(itemSel).forEach(function (item) {
+            const trigger = item.querySelector(":scope > .acc-h > " + triggerSel);
+            const panel = item.querySelector(":scope > " + panelSel);
+            if (!trigger || !panel) return;
+
+            panel.id = "acc-panel-" + ++panelUid;
+            trigger.setAttribute("aria-controls", panel.id);
+
+            trigger.addEventListener("click", function (e) {
+              e.stopPropagation();
+              const open = trigger.getAttribute("aria-expanded") !== "true";
+              trigger.setAttribute("aria-expanded", String(open));
+              item.classList.toggle("is-open", open);
+            });
           });
-        });
+        }
 
-        const nestedExpandableItems = document.querySelectorAll(
-          "[data-nested-expandable]",
-        );
-        nestedExpandableItems.forEach(function (item) {
-          const trigger = item.querySelector(":scope > .nested-trigger");
-          if (!trigger) return;
+        bindAccordion("[data-expandable]", ".exp-trigger", ".exp-details");
+        bindAccordion("[data-nested-expandable]", ".nested-trigger", ".nested-details");
 
-          trigger.addEventListener("click", function (e) {
-            e.stopPropagation();
-            const isOpen = item.classList.toggle("is-open");
-            trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        /* Mobile section navigation */
+        const navMenuToggle = document.getElementById("nav-menu-toggle");
+        const primaryNav = document.getElementById("primary-nav");
+
+        function closeMobileNav() {
+          if (!navMenuToggle || !primaryNav) return;
+          navMenuToggle.setAttribute("aria-expanded", "false");
+          navMenuToggle.setAttribute("aria-label", "Open section navigation");
+          primaryNav.classList.remove("is-open");
+        }
+
+        if (navMenuToggle && primaryNav) {
+          navMenuToggle.addEventListener("click", function () {
+            const open = navMenuToggle.getAttribute("aria-expanded") !== "true";
+            navMenuToggle.setAttribute("aria-expanded", String(open));
+            navMenuToggle.setAttribute(
+              "aria-label",
+              open ? "Close section navigation" : "Open section navigation",
+            );
+            primaryNav.classList.toggle("is-open", open);
           });
-        });
 
-        /* --------------------------------------------------------------------
-           4. Safe Email Copy to Clipboard (execCommand Fallback for Iframes)
-           -------------------------------------------------------------------- */
+          primaryNav.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", closeMobileNav);
+          });
+
+          document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+              closeMobileNav();
+              navMenuToggle.focus();
+            }
+          });
+
+          document.addEventListener("click", function (event) {
+            if (
+              navMenuToggle.getAttribute("aria-expanded") === "true" &&
+              !event.target.closest(".nav-right")
+            ) {
+              closeMobileNav();
+            }
+          });
+        }
+
+        /* 4. Copy email */
         const copyEmailBtn = document.getElementById("copy-email-btn");
         const copiedPill = document.getElementById("copied-pill");
+        const copyStatus = document.getElementById("copy-status");
         let copiedTimer = null;
 
-        function showCopiedFeedback() {
+        async function copyText(text) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (e) {}
+          const prev = document.activeElement;
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.readOnly = true;
+          ta.style.cssText = "position:fixed;top:-9999px;font-size:16px";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          let ok = false;
+          try {
+            ok = document.execCommand("copy");
+          } catch (e) {}
+          ta.remove();
+          if (prev && prev.focus) prev.focus();
+          return ok;
+        }
+
+        function showCopyResult(ok) {
+          if (copyStatus) copyStatus.textContent = ok ? "Email copied" : "Copy failed";
           if (!copiedPill) return;
+          copiedPill.textContent = ok ? "Copied!" : "Copy failed";
           copiedPill.classList.add("is-visible");
           if (copiedTimer) clearTimeout(copiedTimer);
           copiedTimer = setTimeout(function () {
             copiedPill.classList.remove("is-visible");
+            if (copyStatus) copyStatus.textContent = "";
           }, 1800);
         }
 
-        function copyTextSafely(text) {
-          try {
-            const textarea = document.createElement("textarea");
-            textarea.value = text;
-            textarea.setAttribute("readonly", "");
-            textarea.style.position = "fixed";
-            textarea.style.top = "-9999px";
-            document.body.appendChild(textarea);
-            textarea.select();
-            const ok = document.execCommand("copy");
-            document.body.removeChild(textarea);
-            if (ok) {
-              showCopiedFeedback();
-              return;
-            }
-          } catch (err) {
-            // Fallback below
-          }
-
-          if (
-            navigator.clipboard &&
-            typeof navigator.clipboard.writeText === "function"
-          ) {
-            navigator.clipboard
-              .writeText(text)
-              .then(showCopiedFeedback)
-              .catch(function () {});
-          }
-        }
-
         if (copyEmailBtn) {
-          copyEmailBtn.addEventListener("click", function () {
-            copyTextSafely("saianumolu7@gmail.com");
+          copyEmailBtn.addEventListener("click", async function () {
+            showCopyResult(await copyText("saianumolu7@gmail.com"));
           });
         }
 
-        /* --------------------------------------------------------------------
-           5. "Say hello!" Interactive Waving Hand Trigger (No Page Jump)
-           -------------------------------------------------------------------- */
+        /* 5. "Say hello!" wave */
         const sayHelloTrigger = document.getElementById("say-hello-trigger");
         if (sayHelloTrigger) {
           const waveHand = sayHelloTrigger.querySelector(".wave-hand");
           let waveTimer = null;
 
           sayHelloTrigger.addEventListener("click", function () {
-            if (!waveHand) return;
-            if (waveTimer) clearTimeout(waveTimer);
-
-            waveHand.classList.remove("is-waving");
-            void waveHand.offsetWidth;
-            waveHand.classList.add("is-waving");
-
-            waveTimer = setTimeout(function () {
+            if (waveHand && !prefersReducedMotion) {
+              if (waveTimer) clearTimeout(waveTimer);
               waveHand.classList.remove("is-waving");
-            }, 1650);
+              void waveHand.offsetWidth;
+              waveHand.classList.add("is-waving");
+              waveTimer = setTimeout(function () {
+                waveHand.classList.remove("is-waving");
+              }, 1650);
+            }
           });
         }
 
-        /* --------------------------------------------------------------------
-           6. Accurate Scroll-Spy Navigation
-           -------------------------------------------------------------------- */
+        /* 6. Scroll-spy navigation */
         const navLinks = Array.from(document.querySelectorAll(".nav-link"));
         const trackedSections = navLinks
           .map(function (link) {
@@ -2694,13 +2925,11 @@
               document.documentElement.scrollHeight - 24;
 
             let activeId = "";
-
             if (atBottom) {
               activeId = trackedSections[trackedSections.length - 1].id;
             } else {
               for (let i = 0; i < trackedSections.length; i++) {
-                const rect = trackedSections[i].getBoundingClientRect();
-                if (rect.top <= 140) {
+                if (trackedSections[i].getBoundingClientRect().top <= 140) {
                   activeId = trackedSections[i].id;
                 }
               }
@@ -2709,6 +2938,8 @@
             navLinks.forEach(function (link) {
               const isMatch = link.getAttribute("href") === "#" + activeId;
               link.classList.toggle("is-active", isMatch);
+              if (isMatch) link.setAttribute("aria-current", "true");
+              else link.removeAttribute("aria-current");
             });
           }
 
@@ -2726,15 +2957,10 @@
           updateActiveNav();
         }
 
-        /* --------------------------------------------------------------------
-           7. Cursor-Reactive Dot Spotlight (rAF-Throttled)
-           -------------------------------------------------------------------- */
+        /* 7. Cursor-reactive dot spotlight */
         const spotlightEl = document.getElementById("dot-spotlight");
         const isCoarsePointer =
           window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-        const prefersReducedMotion =
-          window.matchMedia &&
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         if (spotlightEl && !isCoarsePointer && !prefersReducedMotion) {
           let mouseX = -999;
@@ -2747,13 +2973,17 @@
             spotlightEl.style.setProperty("--my", mouseY + "px");
           }
 
-          function resetSpotlight() {
-            mouseX = -999;
-            mouseY = -999;
+          function queueSpotlight() {
             if (!spotlightTicking) {
               spotlightTicking = true;
               requestAnimationFrame(renderSpotlight);
             }
+          }
+
+          function resetSpotlight() {
+            mouseX = -999;
+            mouseY = -999;
+            queueSpotlight();
           }
 
           document.addEventListener(
@@ -2761,102 +2991,1070 @@
             function (e) {
               mouseX = e.clientX;
               mouseY = e.clientY;
-              if (!spotlightTicking) {
-                spotlightTicking = true;
-                requestAnimationFrame(renderSpotlight);
-              }
+              queueSpotlight();
             },
             { passive: true },
           );
 
-          document.documentElement.addEventListener(
-            "mouseleave",
-            resetSpotlight,
-          );
+          document.documentElement.addEventListener("mouseleave", resetSpotlight);
           window.addEventListener("blur", resetSpotlight);
         }
 
-        /* --------------------------------------------------------------------
-           8. Live Nothing OS–Inspired IST Dot-Matrix Glitch Clock
-           -------------------------------------------------------------------- */
+        /* 8. IST clock */
         const istTimeEl = document.getElementById("ist-time");
         if (istTimeEl) {
-          const istFormatter = new Intl.DateTimeFormat("en-GB", {
-            timeZone: "Asia/Kolkata",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: false,
-          });
-
-          let lastFormatted = "";
-          let tickTimer = null;
-
-          function updateISTClock() {
-            const formatted = istFormatter.format(new Date());
-            if (formatted !== lastFormatted) {
-              const isInitial = lastFormatted === "";
-              lastFormatted = formatted;
-              istTimeEl.textContent = formatted;
-
-              if (!isInitial && !prefersReducedMotion) {
-                if (tickTimer) clearTimeout(tickTimer);
-                istTimeEl.classList.remove("is-ticking");
-                void istTimeEl.offsetWidth;
-                istTimeEl.classList.add("is-ticking");
-                tickTimer = setTimeout(function () {
-                  istTimeEl.classList.remove("is-ticking");
-                }, 185);
-              }
+          let istFormatter = null;
+          try {
+            if (typeof Intl === "undefined" || typeof Intl.DateTimeFormat !== "function") {
+              throw new Error("Intl unavailable");
+            }
+            istFormatter = new Intl.DateTimeFormat("en-GB", {
+              timeZone: "Asia/Kolkata",
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+              hourCycle: "h23",
+            });
+          } catch (err) {
+            try {
+              istFormatter = new Intl.DateTimeFormat("en-IN", {
+                timeZone: "Asia/Kolkata",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+              });
+            } catch (fallbackErr) {
+              istFormatter = null;
             }
           }
 
-          updateISTClock();
-          setInterval(updateISTClock, 1000);
-        }
+          let lastFormatted = "";
 
-        /* --------------------------------------------------------------------
-           9. Live Visitor Counter (Session-Aware with Safe Iframe Fallback)
-           -------------------------------------------------------------------- */
-        const visitorCountEl = document.getElementById("visitor-count");
-        if (visitorCountEl && typeof fetch === "function") {
-          const VISIT_FLAG = "sa_visited_session";
-          let hasVisited = false;
-
-          try {
-            hasVisited = sessionStorage.getItem(VISIT_FLAG) === "1";
-          } catch (err) {
-            // Ignore storage errors in sandboxed preview iframes
+          function updateISTClock() {
+            let formatted = "--:--:--";
+            if (istFormatter) {
+              try {
+                formatted = istFormatter.format(new Date());
+              } catch (err) {
+                formatted = "--:--:--";
+              }
+            }
+            if (formatted === lastFormatted) return;
+            lastFormatted = formatted;
+            istTimeEl.textContent = formatted;
           }
 
-          const endpoint = hasVisited
-            ? "https://abacus.jasoncameron.dev/get/saianumolu07-portfolio/visits"
-            : "https://abacus.jasoncameron.dev/hit/saianumolu07-portfolio/visits";
+          (function tick() {
+            updateISTClock();
+            setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+          })();
+        }
 
-          fetch(endpoint)
-            .then(function (res) {
-              if (!res.ok) throw new Error("Abacus counter API error");
-              return res.json();
-            })
-            .then(function (data) {
-              if (data && typeof data.value === "number" && Number.isFinite(data.value)) {
-                visitorCountEl.textContent = String(data.value).padStart(
-                  5,
-                  "0",
-                );
-                if (!hasVisited) {
-                  try {
-                    sessionStorage.setItem(VISIT_FLAG, "1");
-                  } catch (err) {
-                    // Ignore storage errors
+        /* 9. Visitor counter */
+        const visitorCountEl = document.getElementById("visitor-count");
+        const visitorRow = document.getElementById("visitor-row");
+
+        function fallbackVisitorCount() {
+          if (visitorCountEl) visitorCountEl.textContent = "00001";
+        }
+
+        if (visitorCountEl) {
+          if (typeof fetch !== "function") {
+            fallbackVisitorCount();
+          } else {
+            const VISIT_FLAG = "sa_visited_session";
+            let hasVisited = false;
+            let memoryVisited = false;
+            try {
+              hasVisited =
+                memoryVisited ||
+                sessionStorage.getItem(VISIT_FLAG) === "1";
+            } catch (err) {
+              hasVisited = memoryVisited;
+            }
+
+            const endpoint = hasVisited
+              ? "https://abacus.jasoncameron.dev/get/saianumolu07-portfolio/visits"
+              : "https://abacus.jasoncameron.dev/hit/saianumolu07-portfolio/visits";
+
+            const ctrl =
+              typeof AbortController === "function" ? new AbortController() : null;
+            const abortTimer = setTimeout(function () {
+              if (ctrl) ctrl.abort();
+            }, 4000);
+
+            fetch(endpoint, ctrl ? { signal: ctrl.signal, cache: "no-store" } : {})
+              .then(function (res) {
+                if (!res.ok) throw new Error("Abacus counter API error");
+                return res.json();
+              })
+              .then(function (data) {
+                if (data && typeof data.value === "number" && Number.isFinite(data.value)) {
+                  visitorCountEl.textContent =
+                    String(Math.max(0, Math.floor(data.value))).padStart(5, "0");
+                  if (!hasVisited) {
+                    memoryVisited = true;
+                    try {
+                      sessionStorage.setItem(VISIT_FLAG, "1");
+                    } catch (err) {}
+                  }
+                } else {
+                  fallbackVisitorCount();
+                }
+              })
+              .catch(fallbackVisitorCount)
+              .finally(function () {
+                clearTimeout(abortTimer);
+              });
+          }
+        }
+
+        /* 10. Interactive Koi Pond Engine (WebGL water ripples + articulated Koi & schooling fish) */
+        const glc = document.getElementById("pond-gl");
+        const fxc = document.getElementById("pond-fx");
+        const fc = fxc ? fxc.getContext("2d") : null;
+        const gl = glc ? glc.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: true }) : null;
+
+        let W = 0, H = 0, D = 1, gw = 0, gh = 0;
+        let A = null, B = null, hb = null;
+        let pondOn = false, rafId = 0, frameN = 0;
+        const mouse = { x: -999, y: -999, px: 0, py: 0 };
+        let texH = null, uPx = null, uT = null;
+
+        if (gl) {
+          const FS = `precision mediump float;varying vec2 u;uniform sampler2D h;uniform vec2 px;uniform float time;
+          void main(){
+            vec2 v=vec2(u.x,1.-u.y);
+            vec2 g=vec2(texture2D(h,v+vec2(px.x,0.)).r-texture2D(h,v-vec2(px.x,0.)).r,
+                        texture2D(h,v+vec2(0.,px.y)).r-texture2D(h,v-vec2(0.,px.y)).r);
+            float c1=sin(v.x*13.+time*.5+g.x*10.)*cos(v.y*10.-time*.4+g.y*10.);
+            float caustic=smoothstep(.58,.98,c1);
+            float s=(g.x*-.7+g.y*.85)*16.0;
+            vec3 crest=vec3(1.0,1.0,1.0);
+            vec3 trough=vec3(0.68,0.86,0.91);
+            vec3 col=mix(trough,crest,smoothstep(-0.35,0.35,s))+vec3(0.92,0.98,1.0)*caustic*0.3;
+            float alpha=clamp(abs(s)*0.42+caustic*0.055,0.0,0.34);
+            gl_FragColor=vec4(col*alpha,alpha);
+          }`;
+          const mkSh = (type, src) => {
+            const o = gl.createShader(type);
+            gl.shaderSource(o, src);
+            gl.compileShader(o);
+            return o;
+          };
+          const pr = gl.createProgram();
+          gl.attachShader(pr, mkSh(gl.VERTEX_SHADER, "attribute vec2 p;varying vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0.,1.);}"));
+          gl.attachShader(pr, mkSh(gl.FRAGMENT_SHADER, FS));
+          gl.linkProgram(pr);
+          gl.useProgram(pr);
+          const buf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+          const loc = gl.getAttribLocation(pr, "p");
+          gl.enableVertexAttribArray(loc);
+          gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+          texH = gl.createTexture();
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, texH);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.uniform1i(gl.getUniformLocation(pr, "h"), 0);
+          uPx = gl.getUniformLocation(pr, "px");
+          uT = gl.getUniformLocation(pr, "time");
+          gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+        }
+
+        if (glc) {
+          glc.addEventListener("webglcontextlost", function (event) {
+            event.preventDefault();
+            pondOn = false;
+            if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = 0;
+            }
+          });
+
+          glc.addEventListener("webglcontextrestored", function () {
+            window.location.reload();
+          });
+        }
+
+        const rnd = (a, b) => a + Math.random() * (b - a);
+        const wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+        const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+        const PROF = [0.5, 0.8, 0.97, 1, 0.95, 0.84, 0.7, 0.55, 0.4, 0.28, 0.2, 0.15];
+        const prof = (u) => {
+          const f = u * (PROF.length - 1);
+          const i = Math.min(PROF.length - 2, f | 0);
+          const k = f - i;
+          return PROF[i] * (1 - k) + PROF[i + 1] * k;
+        };
+        function sm(c, a) {
+          const n = a.length;
+          let p = a[n - 1], q = a[0];
+          c.moveTo((p.x + q.x) / 2, (p.y + q.y) / 2);
+          for (let i = 0; i < n; i++) {
+            q = a[i];
+            const r = a[(i + 1) % n];
+            c.quadraticCurveTo(q.x, q.y, (q.x + r.x) / 2, (q.y + r.y) / 2);
+          }
+          c.closePath();
+        }
+        const HI = [
+          "#e65f43",
+          "#d84a35",
+          "#ed8a55",
+          "#f0b36b",
+          "#b93b32",
+          "#fff1d6",
+        ];
+
+        let fish = [];
+        let schools = [];
+
+        let ripples = [];
+        let lastRippleT = 0;
+
+        function addRipple(x, y, maxR, alpha, delay = 0) {
+          if (ripples.length > 56) ripples.shift();
+          ripples.push({ x, y, r: 2.5, maxR, a: alpha, sp: 1.55, delay });
+        }
+
+        function updateRipples(c) {
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const rp = ripples[i];
+            if (rp.delay > 0) {
+              rp.delay--;
+              continue;
+            }
+            rp.r += rp.sp;
+            rp.sp *= 0.99;
+            const prog = rp.r / rp.maxR;
+            const fade = Math.max(0, 1 - prog * prog) * rp.a;
+            rp.a *= 0.982;
+            if (rp.r >= rp.maxR || fade < 0.012) {
+              ripples.splice(i, 1);
+              continue;
+            }
+            c.strokeStyle = `rgba(56, 152, 168, ${fade * 0.36})`;
+            c.lineWidth = 1.15;
+            c.beginPath();
+            c.arc(rp.x, rp.y, rp.r, 0, 6.283);
+            c.stroke();
+
+            if (rp.r > 7) {
+              c.strokeStyle = `rgba(255, 255, 255, ${fade * 0.68})`;
+              c.lineWidth = 0.95;
+              c.beginPath();
+              c.arc(rp.x, rp.y, rp.r * 0.86, 0, 6.283);
+              c.stroke();
+            }
+          }
+        }
+
+        function disturb(x, y, amp, r) {
+          if (!A) return;
+          const cx = Math.round((x / W) * gw);
+          const cy = Math.round((y / H) * gh);
+          for (let dy = -r; dy <= r; dy++) {
+            for (let dx = -r; dx <= r; dx++) {
+              const X = cx + dx, Y = cy + dy;
+              if (X < 1 || Y < 1 || X >= gw - 1 || Y >= gh - 1) continue;
+              const d = Math.hypot(dx, dy);
+              if (d <= r) A[Y * gw + X] += amp * (1 - d / (r + 1));
+            }
+          }
+        }
+
+        function stepWater() {
+          for (let y = 1; y < gh - 1; y++) {
+            for (let x = 1; x < gw - 1; x++) {
+              const i = y * gw + x;
+              B[i] = ((A[i - 1] + A[i + 1] + A[i - gw] + A[i + gw]) * 0.5 - B[i]) * 0.986;
+            }
+          }
+          const t = A; A = B; B = t;
+          for (let i = 0; i < A.length; i++) {
+            const v = 128 + A[i] * 70;
+            hb[i] = v < 0 ? 0 : v > 255 ? 255 : v;
+          }
+        }
+
+        class Fish {
+          constructor(big, sch, x, y) {
+            this.big = big;
+            this.sch = sch;
+            this.N = big ? 13 : 7;
+            this.seg = big ? 4.7 : 2.7;
+            this.mw = big ? 6.6 : 2.5;
+            this.speedScale = rnd(0.82, 1.12);
+            this.maxS = (big ? 0.82 : 1.16) * this.speedScale;
+            this.lf = big ? 28 : 10;
+            this.pl = big ? 12 : 0;
+            this.x = x;
+            this.y = y;
+            this.h = rnd(0, 6.28);
+            this.s = this.maxS * 0.4;
+            this.wa = 0;
+            this.ph = rnd(0, 9);
+            this.tailPhase = rnd(-0.12, 0.12);
+            this.beat = 0.15;
+            this.amp = 1;
+            this.mode = 0;
+            this.timer = rnd(10, 120);
+            this.flick = 0;
+            this.cool = 0;
+            this.tb = { x: 0, y: 0 };
+            this.pts = [];
+            this.P = [];
+            for (let i = 0; i < this.N; i++) {
+              this.P.push({
+                x: x - Math.cos(this.h) * i * this.seg,
+                y: y - Math.sin(this.h) * i * this.seg,
+              });
+            }
+            this.patches = [];
+            this.silver = false;
+            if (big) {
+              const N = this.N;
+              const kk = () => Array.from({ length: 18 }, () => rnd(0.65, 1.25));
+              this.silver = Math.random() < 0.24;
+              if (!this.silver) {
+                let s = rnd(0.3, 1.3);
+                while (s < N - 3.5) {
+                  const len = rnd(1.8, 4.4);
+                  this.patches.push({
+                    s,
+                    e: Math.min(s + len, N - 2.2),
+                    c: rnd(-0.38, 0.38),
+                    h: rnd(0.45, 0.92),
+                    col: HI[(Math.random() * HI.length) | 0],
+                    k: kk(),
+                  });
+                  s += len + rnd(0.55, 2.9);
+                }
+                if (Math.random() < 0.65) {
+                  const n = 1 + ((Math.random() * 3) | 0);
+                  for (let i = 0; i < n; i++) {
+                    const a = rnd(1.5, N - 5);
+                    this.patches.push({
+                      s: a,
+                      e: a + rnd(1, 2.3),
+                      c: rnd(-0.7, 0.7),
+                      h: rnd(0.25, 0.45),
+                      col: "#17171c",
+                      k: kk(),
+                    });
                   }
                 }
               }
-            })
-            .catch(function () {
-              // Fail silently and keep 00001 displayed when offline or blocked
-            });
+            }
+          }
+          at(f) {
+            const N = this.N;
+            f = clamp(f, 0, N - 1);
+            const i = Math.min(f | 0, N - 2);
+            const k = f - i;
+            const a = this.pts[i], b = this.pts[i + 1];
+            return {
+              x: a.x + (b.x - a.x) * k,
+              y: a.y + (b.y - a.y) * k,
+              nx: a.nx + (b.nx - a.nx) * k,
+              ny: a.ny + (b.ny - a.ny) * k,
+              w: a.w + (b.w - a.w) * k,
+            };
+          }
+          geo() {
+            const P = this.P, N = this.N, pts = this.pts;
+            pts.length = 0;
+            for (let i = 0; i < N; i++) {
+              const a = P[Math.max(i - 1, 0)], b = P[Math.min(i + 1, N - 1)];
+              let dx = a.x - b.x, dy = a.y - b.y;
+              const l = Math.hypot(dx, dy) || 1;
+              dx /= l; dy /= l;
+              const nx = -dy, ny = dx, u = i / (N - 1);
+              const o = Math.sin(this.ph - i * 0.55) * this.amp * (0.12 + 0.88 * u * u);
+              pts.push({ x: P[i].x + nx * o, y: P[i].y + ny * o, nx, ny, dx, dy, w: this.mw * prof(u) });
+            }
+            this.sway = Math.sin(this.ph - N * 0.55 - 0.6) * (this.amp * 0.9 + this.lf * 0.12);
+          }
+          update() {
+            const big = this.big, mxs = this.maxS, N = this.N, P = this.P;
+            const hx = Math.cos(this.h), hy = Math.sin(this.h);
+            let fx = 0, fy = 0;
+            this.wa = clamp(this.wa * 0.96 + rnd(-0.1, 0.1), -1.2, 1.2);
+            const wk = big ? 0.5 : 0.35;
+            fx += Math.cos(this.h + this.wa) * wk;
+            fy += Math.sin(this.h + this.wa) * wk;
+            const m = big ? 110 : 80;
+            if (this.x < m) fx += ((m - this.x) / m) * 1.6;
+            if (this.x > W - m) fx -= ((this.x - (W - m)) / m) * 1.6;
+            if (this.y < m) fy += ((m - this.y) / m) * 1.6;
+            if (this.y > H - m) fy -= ((this.y - (H - m)) / m) * 1.6;
+
+            let ax = 0, ay = 0, n = 0;
+            for (const o of fish) {
+              if (o === this) continue;
+              const dx = this.x - o.x, dy = this.y - o.y;
+              const d = Math.hypot(dx, dy) || 1;
+              if (o.big !== big) {
+                if (!big && d < 70) {
+                  const k = (1 - d / 70) * 0.7;
+                  fx += (dx / d) * k; fy += (dy / d) * k;
+                }
+                continue;
+              }
+              const sr = big ? 70 : 13;
+              if (d < sr) {
+                const k = (1 - d / sr) * (big ? 0.9 : 1.4);
+                fx += (dx / d) * k; fy += (dy / d) * k;
+              }
+              if (!big && o.sch === this.sch && d < 90) {
+                ax += Math.cos(o.h); ay += Math.sin(o.h); n++;
+              }
+            }
+            if (!big) {
+              if (n) { fx += (ax / n) * 0.6; fy += (ay / n) * 0.6; }
+              const sc = schools[this.sch];
+              const cx = sc.x - this.x, cy = sc.y - this.y;
+              const cd = Math.hypot(cx, cy) || 1;
+              const k = clamp((cd - 25) / 120, 0, 0.7);
+              fx += (cx / cd) * k; fy += (cy / cd) * k;
+            }
+
+            const mdx = this.x - mouse.x, mdy = this.y - mouse.y;
+            const md = Math.hypot(mdx, mdy) || 1, R = big ? 190 : 160;
+            if (md < R) {
+              const k = 1 - md / R;
+              fx += (mdx / md) * (1.45 * k + 0.28);
+              fy += (mdy / md) * (1.45 * k + 0.28);
+              if (md < R * 0.75 && this.flick < 0.3 && this.cool <= 0) {
+                this.flick = 1;
+                this.mode = 1;
+                this.timer = rnd(45, 80);
+                this.cool = 60;
+                disturb(this.x, this.y, 0.7, 2);
+                for (const o of fish) {
+                  if (o !== this && o.big === big && o.flick < 0.4 && Math.hypot(o.x - this.x, o.y - this.y) < (big ? 80 : 110)) {
+                    o.flick = 0.75; o.mode = 1; o.timer = rnd(30, 60); o.cool = 60;
+                  }
+                }
+              }
+            }
+            if (this.cool > 0) this.cool--;
+
+            if (--this.timer <= 0) {
+              this.mode = this.mode ? 0 : 1;
+              this.timer = this.mode ? rnd(big ? 40 : 25, big ? 90 : 55) : rnd(big ? 70 : 30, big ? 240 : 110);
+            }
+            const burst = this.mode === 1 || this.flick > 0.05;
+            const ds = burst ? mxs * (1.12 + 1.75 * this.flick) : mxs * (0.18 + 0.05 * this.speedScale);
+            this.s += (ds - this.s) * (ds > this.s ? 0.035 + 0.08 * this.flick : 0.008);
+            this.beat += ((burst ? 1 : 0.15) - this.beat) * 0.08;
+            this.flick *= 0.975;
+            if (this.flick < 0.01) this.flick = 0;
+
+            const da = wrapA(Math.atan2(fy + hy, fx + hx) - this.h);
+            const tr = (0.032 + 0.075 * this.flick) * (big ? 1 : 1.35);
+            this.h += clamp(da * 0.25, -tr, tr);
+            this.x += Math.cos(this.h) * this.s;
+            this.y += Math.sin(this.h) * this.s;
+
+            P[0].x = this.x; P[0].y = this.y;
+            for (let i = 1; i < N; i++) {
+              const q = P[i - 1], o = P[i];
+              const ex = o.x - q.x, ey = o.y - q.y;
+              const l = Math.hypot(ex, ey) || 1;
+              o.x = q.x + (ex / l) * this.seg;
+              o.y = q.y + (ey / l) * this.seg;
+            }
+            this.ph += 0.07 + 0.22 * this.beat + 0.35 * this.flick + this.tailPhase;
+            this.amp = (big ? 3.8 : 1.7) * (0.25 + 0.9 * this.beat) * (1 + 0.55 * this.flick);
+
+            const e = this.beat * (this.s / mxs);
+            if (frameN % 2 === 0 && e > 0.25) {
+              const Tl = P[N - 1];
+              disturb(Tl.x, Tl.y, Math.sin(this.ph) * 0.22 * e * (big ? 1 : 0.5) * (1 + this.flick), 1);
+            }
+            if (frameN % 4 === 0) disturb(this.x, this.y, -0.05 * this.s * (big ? 1 : 0.5), 1);
+            this.geo();
+          }
+          addBody(c) {
+            const p = this.pts, N = this.N, L = [], R = [], h = p[0], t = p[N - 1];
+            const nose = { x: h.x + h.dx * this.seg * 0.7, y: h.y + h.dy * this.seg * 0.7 };
+            const te = { x: t.x - t.dx * this.seg * 0.4, y: t.y - t.dy * this.seg * 0.4 };
+            for (let i = 0; i < N; i++) {
+              const q = p[i];
+              L.push({ x: q.x + q.nx * q.w, y: q.y + q.ny * q.w });
+              R.push({ x: q.x - q.nx * q.w, y: q.y - q.ny * q.w });
+            }
+            sm(c, [nose, ...L, te, ...R.reverse()]);
+          }
+          addTail(c) {
+            const t = this.pts[this.N - 1], lf = this.lf, sw = this.sway;
+            const dx = -t.dx, dy = -t.dy, nx = t.nx, ny = t.ny;
+            const pt = (a, b) => [t.x + dx * lf * a + nx * b, t.y + dy * lf * a + ny * b];
+            const A1 = pt(0.95, sw + lf * 0.5), B1 = pt(0.62, sw * 0.9), C1 = pt(0.95, sw - lf * 0.5);
+            this.tb.x = B1[0]; this.tb.y = B1[1];
+            c.moveTo(t.x, t.y);
+            c.quadraticCurveTo(...pt(0.35, sw * 0.4 + lf * 0.55), ...A1);
+            c.quadraticCurveTo(...pt(0.8, sw * 1.2 + lf * 0.15), ...B1);
+            c.quadraticCurveTo(...pt(0.8, sw * 1.2 - lf * 0.15), ...C1);
+            c.quadraticCurveTo(...pt(0.35, sw * 0.4 - lf * 0.55), t.x, t.y);
+            c.closePath();
+          }
+          addPec(c, side, t) {
+            if (!this.pl) return;
+            const q = this.pts[2], pl = this.pl;
+            const bx = q.x + q.nx * side * q.w * 0.85;
+            const by = q.y + q.ny * side * q.w * 0.85;
+            const fl = 0.55 + 0.25 * Math.sin(t * 0.003 + this.ph * 0.3 + side);
+            const cs = Math.cos(fl), sn = Math.sin(fl);
+            const vx = -q.dx * cs + q.nx * side * sn;
+            const vy = -q.dy * cs + q.ny * side * sn;
+            const tipx = bx + vx * pl, tipy = by + vy * pl;
+            const kx = bx - q.dx * pl * 0.35, ky = by - q.dy * pl * 0.35;
+            c.moveTo(bx, by);
+            c.quadraticCurveTo(bx + vx * pl * 0.5 + q.nx * side * pl * 0.18, by + vy * pl * 0.5 + q.ny * side * pl * 0.18, tipx, tipy);
+            c.quadraticCurveTo(kx + vx * pl * 0.3, ky + vy * pl * 0.3, kx, ky);
+            c.closePath();
+          }
+          shadow(c, t) {
+            if (!this.pts.length) return;
+            const k = this.big ? 1 : 0.55;
+            c.save();
+            c.translate(-10000, 0);
+            c.shadowColor = this.big ? "rgba(15,35,45,.2)" : "rgba(15,35,45,.15)";
+            c.shadowBlur = (this.big ? 9 : 5) * D;
+            c.shadowOffsetX = (10000 + 8 * k) * D;
+            c.shadowOffsetY = 16 * k * D;
+            c.fillStyle = "#000";
+            c.beginPath();
+            this.addTail(c);
+            this.addBody(c);
+            this.addPec(c, 1, t);
+            this.addPec(c, -1, t);
+            c.fill();
+            c.restore();
+          }
+          patch(c, pa) {
+            const M = 9, top = [], bot = [];
+            for (let j = 0; j < M; j++) {
+              const u = j / (M - 1);
+              const q = this.at(pa.s + (pa.e - pa.s) * u);
+              const e = Math.pow(Math.sin(Math.PI * u), 0.6);
+              const t1 = (pa.c + pa.h * e * pa.k[j]) * q.w;
+              const t2 = (pa.c - pa.h * e * pa.k[9 + j]) * q.w;
+              top.push({ x: q.x + q.nx * t1, y: q.y + q.ny * t1 });
+              bot.push({ x: q.x + q.nx * t2, y: q.y + q.ny * t2 });
+            }
+            c.beginPath();
+            sm(c, top.concat(bot.reverse()));
+            c.fill();
+          }
+          draw(c, t) {
+            const p = this.pts, N = this.N, big = this.big, tl = p[N - 1], hd = p[0];
+            if (!p.length) return;
+            c.save();
+            c.beginPath();
+            this.addTail(c);
+            let g = c.createLinearGradient(tl.x, tl.y, this.tb.x, this.tb.y);
+            if (big) {
+              g.addColorStop(0, "rgba(255,246,240,.85)");
+              g.addColorStop(1, "rgba(255,232,222,.2)");
+            } else {
+              g.addColorStop(0, "rgba(236,196,70,.9)");
+              g.addColorStop(1, "rgba(236,196,70,.25)");
+            }
+            c.fillStyle = g;
+            c.fill();
+            c.strokeStyle = "rgba(120,100,100,.12)";
+            c.lineWidth = 0.5;
+            c.stroke();
+
+            if (big) {
+              c.fillStyle = "rgba(255,252,250,.62)";
+              for (const s of [1, -1]) {
+                c.beginPath();
+                this.addPec(c, s, t);
+                c.fill();
+                c.stroke();
+              }
+            }
+
+            g = c.createLinearGradient(hd.x, hd.y, tl.x, tl.y);
+            if (big) {
+              if (this.silver) {
+                g.addColorStop(0, "#ffffff");
+                g.addColorStop(0.5, "#eef3f6");
+                g.addColorStop(1, "#cfd9e0");
+              } else {
+                g.addColorStop(0, "#fffefb");
+                g.addColorStop(1, "#f0eeea");
+              }
+            } else {
+              g.addColorStop(0, "#3a58a0");
+              g.addColorStop(1, "#1d2a55");
+            }
+            c.fillStyle = g;
+            c.beginPath();
+            this.addBody(c);
+            c.fill();
+
+            if (big) {
+              c.save();
+              c.beginPath();
+              this.addBody(c);
+              c.clip();
+              c.shadowBlur = 2.5 * D;
+              for (const pa of this.patches) {
+                c.fillStyle = pa.col;
+                c.shadowColor = pa.col;
+                this.patch(c, pa);
+              }
+              c.restore();
+              c.strokeStyle = "rgba(90,80,70,.2)";
+              c.lineWidth = 0.6;
+              c.beginPath();
+              this.addBody(c);
+              c.stroke();
+            }
+
+            if (big) {
+              c.strokeStyle = this.silver ? "rgba(180,196,210,.55)" : "rgba(255,250,245,.55)";
+              c.lineWidth = 2.1;
+              c.lineCap = "round";
+              c.beginPath();
+              for (let i = 3; i <= 7; i++) {
+                const dp = p[i];
+                const ox = dp.nx * Math.sin(this.ph - i * 0.55) * 1.1;
+                const oy = dp.ny * Math.sin(this.ph - i * 0.55) * 1.1;
+                if (i === 3) c.moveTo(dp.x + ox, dp.y + oy);
+                else c.lineTo(dp.x + ox, dp.y + oy);
+              }
+              c.stroke();
+            }
+
+            c.fillStyle = big ? "#1b1b1f" : "#e8eefc";
+            const er = big ? 1.1 : 0.55;
+            for (const s of [1, -1]) {
+              c.beginPath();
+              c.arc(
+                hd.x + hd.nx * s * hd.w * 0.72 + hd.dx * this.seg * 0.25,
+                hd.y + hd.ny * s * hd.w * 0.72 + hd.dy * this.seg * 0.25,
+                er,
+                0,
+                6.28,
+              );
+              c.fill();
+            }
+            c.restore();
+          }
         }
+
+        function updBoids() {
+          for (const s of schools) { s.x = s.y = s.n = 0; }
+          for (const f of fish) {
+            if (!f.big) {
+              const s = schools[f.sch];
+              s.x += f.x; s.y += f.y; s.n++;
+            }
+          }
+          for (const s of schools) {
+            if (s.n) { s.x /= s.n; s.y /= s.n; }
+          }
+        }
+
+        function populate() {
+          fish = [];
+          schools = [{ x: 0, y: 0, n: 0 }, { x: 0, y: 0, n: 0 }];
+          const o = schools.map(() => ({ x: rnd(100, Math.max(120, W - 100)), y: rnd(100, Math.max(120, H - 100)) }));
+          for (let i = 0; i < 11; i++) {
+            const s = i % 2;
+            fish.push(new Fish(false, s, o[s].x + rnd(-30, 30), o[s].y + rnd(-30, 30)));
+          }
+          for (let i = 0; i < 5; i++) {
+            fish.push(new Fish(true, -1, rnd(0, W), rnd(0, H)));
+          }
+          updBoids();
+        }
+
+        let pads = [];
+
+        function makePads() {
+          const specs = [
+            { rx: 0.965, ry: 0.15, r: 28, a: 0.55, flower: 1, tint: 0 },
+            { rx: 0.925, ry: 0.22, r: 17, a: 2.1, flower: 0, tint: 1 },
+            { rx: 0.972, ry: 0.28, r: 19, a: 4.0, flower: 0, tint: 2 },
+            { rx: 0.035, ry: 0.88, r: 27, a: 1.1, flower: 0, tint: 1 },
+            { rx: 0.08, ry: 0.935, r: 18, a: 3.3, flower: 2, tint: 0 },
+            { rx: 0.025, ry: 0.81, r: 14, a: 5.2, flower: 0, tint: 2 },
+            { rx: 0.035, ry: 0.16, r: 21, a: 2.6, flower: 0, tint: 0 },
+            { rx: 0.07, ry: 0.225, r: 13, a: 0.4, flower: 0, tint: 1 },
+            { rx: 0.95, ry: 0.87, r: 24, a: 3.8, flower: 1, tint: 2 },
+            { rx: 0.905, ry: 0.93, r: 15, a: 1.7, flower: 0, tint: 0 },
+          ];
+          const palettes = [
+            ["#668f4a", "#47783f", "#315a30"],
+            ["#5d9458", "#397144", "#2c5634"],
+            ["#75984e", "#527a3a", "#40562c"],
+          ];
+          if (!pads.length) {
+            pads = specs.map((sp, i) => ({
+              rx: sp.rx,
+              ry: sp.ry,
+              bx: sp.rx * W,
+              by: sp.ry * H,
+              x: sp.rx * W,
+              y: sp.ry * H,
+              vx: 0,
+              vy: 0,
+              r: sp.r,
+              baseA: sp.a,
+              angle: sp.a,
+              angVel: 0,
+              bob: 0,
+              bobVel: 0,
+              phase: i * 1.37,
+              flower: sp.flower,
+              pal: palettes[sp.tint],
+              waves: Array.from({ length: 24 }, (_, k) =>
+                1 + 0.045 * Math.sin(k * 2.3 + i * 1.7) + 0.025 * Math.cos(k * 4.1 - i)
+              ),
+            }));
+          } else {
+            for (const p of pads) {
+              p.bx = p.rx * W;
+              p.by = p.ry * H;
+            }
+          }
+        }
+
+        function updatePads(t) {
+          for (const p of pads) {
+            const ambX = Math.sin(t * 0.0007 + p.phase) * 2.2;
+            const ambY = Math.cos(t * 0.00055 + p.phase * 1.3) * 1.8;
+            const ambA = Math.sin(t * 0.00045 + p.phase) * 0.045;
+
+            const mdx = p.x - mouse.x;
+            const mdy = p.y - mouse.y;
+            const md = Math.hypot(mdx, mdy) || 1;
+            const hitR = p.r + 54;
+            if (md < hitR) {
+              const push = (1 - md / hitR) * 0.55;
+              p.vx += (mdx / md) * push;
+              p.vy += (mdy / md) * push;
+              p.angVel += ((mdx * p.vy - mdy * p.vx) * 0.0008) + (1 - md / hitR) * 0.004 * Math.sin(p.phase);
+              p.bobVel -= (1 - md / hitR) * 0.018;
+              if (frameN % 4 === 0) disturb(p.x, p.y, 0.25 * (1 - md / hitR), 1);
+            }
+
+            for (const f of fish) {
+              if (!f.big) continue;
+              const fdx = p.x - f.x;
+              const fdy = p.y - f.y;
+              const fd = Math.hypot(fdx, fdy) || 1;
+              if (fd < p.r + 22) {
+                const k = (1 - fd / (p.r + 22)) * 0.18;
+                p.vx += (fdx / fd) * k;
+                p.vy += (fdy / fd) * k;
+                p.bobVel -= k * 0.06;
+              }
+            }
+
+            p.vx = (p.vx + (p.bx + ambX - p.x) * 0.022) * 0.9;
+            p.vy = (p.vy + (p.by + ambY - p.y) * 0.022) * 0.9;
+            p.x += p.vx;
+            p.y += p.vy;
+
+            p.angVel = (p.angVel + (p.baseA + ambA - p.angle) * 0.03) * 0.89;
+            p.angle += p.angVel;
+
+            p.bobVel = (p.bobVel - p.bob * 0.08) * 0.86;
+            p.bob = clamp(p.bob + p.bobVel, -0.14, 0.14);
+          }
+        }
+
+        function tracePadShape(c, p, r) {
+          const steps = p.waves.length;
+          const a0 = 0.28, a1 = 5.98;
+          const pts = [];
+          for (let i = 0; i <= steps; i++) {
+            const u = i / steps;
+            const a = a0 + (a1 - a0) * u;
+            const lobe = i === 0 || i === steps ? 0.94 : p.waves[i % steps];
+            pts.push({ x: Math.cos(a) * r * lobe, y: Math.sin(a) * r * lobe });
+          }
+          c.beginPath();
+          c.moveTo(0, 0);
+          c.lineTo(pts[0].x, pts[0].y);
+          for (let i = 0; i < pts.length - 1; i++) {
+            const cur = pts[i], nxt = pts[i + 1];
+            c.quadraticCurveTo(cur.x, cur.y, (cur.x + nxt.x) * 0.5, (cur.y + nxt.y) * 0.5);
+          }
+          c.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+          c.quadraticCurveTo(pts[pts.length - 1].x * 0.45, pts[pts.length - 1].y * 0.45, 0, 0);
+          c.closePath();
+        }
+
+        function drawWaterLily(c, x, y, fr, pink, t, phase) {
+          c.save();
+          c.translate(x, y);
+          c.rotate(Math.sin(t * 0.0006 + phase) * 0.08);
+          c.shadowColor = "rgba(15,35,45,.22)";
+          c.shadowBlur = 5 * D;
+          c.shadowOffsetX = 2 * D;
+          c.shadowOffsetY = 4 * D;
+
+          const tiers = [
+            { n: 8, len: 1.0, wid: 0.34, rot: 0.1, c0: pink ? "#f6d5e0" : "#eef4ea", c1: pink ? "#fff7fa" : "#ffffff" },
+            { n: 8, len: 0.82, wid: 0.3, rot: 0.48, c0: pink ? "#f9dce6" : "#fffcf5", c1: "#ffffff" },
+            { n: 6, len: 0.58, wid: 0.25, rot: 0.26, c0: pink ? "#fdeaf0" : "#fffdf8", c1: "#ffffff" },
+          ];
+          for (const tr of tiers) {
+            for (let k = 0; k < tr.n; k++) {
+              const pa = (k / tr.n) * 6.283 + tr.rot;
+              const pl = fr * tr.len, pw = fr * tr.wid;
+              c.save();
+              c.rotate(pa);
+              const pg = c.createLinearGradient(0, 0, pl, 0);
+              pg.addColorStop(0, tr.c0);
+              pg.addColorStop(1, tr.c1);
+              c.fillStyle = pg;
+              c.beginPath();
+              c.moveTo(0, 0);
+              c.quadraticCurveTo(pl * 0.48, -pw, pl, 0);
+              c.quadraticCurveTo(pl * 0.48, pw, 0, 0);
+              c.closePath();
+              c.fill();
+              c.strokeStyle = "rgba(120,100,110,.12)";
+              c.lineWidth = 0.5;
+              c.stroke();
+              c.restore();
+            }
+          }
+
+          c.shadowColor = "transparent";
+          for (let s = 0; s < 14; s++) {
+            const sa = (s / 14) * 6.283;
+            const sr = fr * (0.24 + (s % 2) * 0.06);
+            c.strokeStyle = "#f59e0b";
+            c.lineWidth = 1.1;
+            c.beginPath();
+            c.moveTo(Math.cos(sa) * fr * 0.08, Math.sin(sa) * fr * 0.08);
+            c.lineTo(Math.cos(sa) * sr, Math.sin(sa) * sr);
+            c.stroke();
+            c.fillStyle = "#fde047";
+            c.beginPath();
+            c.arc(Math.cos(sa) * sr, Math.sin(sa) * sr, 1.05, 0, 6.283);
+            c.fill();
+          }
+          c.fillStyle = "#eab308";
+          c.beginPath();
+          c.arc(0, 0, fr * 0.14, 0, 6.283);
+          c.fill();
+          c.restore();
+        }
+
+        function drawPad(c, p, t) {
+          const sc = 1 + p.bob + Math.sin(t * 0.0014 + p.phase) * 0.016;
+          const r = p.r * sc;
+          const tilt = clamp(p.vx * 0.035, -0.14, 0.14);
+          c.save();
+          c.translate(p.x, p.y);
+          c.rotate(p.angle);
+          c.scale(1 + tilt * 0.3, 1 - Math.abs(tilt) * 0.2);
+
+          // Water-contact meniscus / ripple ring
+          c.strokeStyle = "rgba(255,255,255,.32)";
+          c.lineWidth = 1.1;
+          tracePadShape(c, p, r * 1.045);
+          c.stroke();
+
+          // Soft underwater contact shadow + leaf body gradient
+          c.save();
+          c.shadowColor = "rgba(15,35,45,.22)";
+          c.shadowBlur = (8 + p.bob * 20) * D;
+          c.shadowOffsetX = (4 - p.bob * 14) * D;
+          c.shadowOffsetY = (8 - p.bob * 18) * D;
+          const lg = c.createRadialGradient(-r * 0.15, -r * 0.15, r * 0.08, 0, 0, r);
+          lg.addColorStop(0, p.pal[0]);
+          lg.addColorStop(0.68, p.pal[1]);
+          lg.addColorStop(1, p.pal[2]);
+          c.fillStyle = lg;
+          tracePadShape(c, p, r);
+          c.fill();
+          c.restore();
+
+          // Upturned rim highlight
+          c.strokeStyle = "rgba(190,235,165,.38)";
+          c.lineWidth = 0.9;
+          tracePadShape(c, p, r * 0.985);
+          c.stroke();
+
+          // Fine branching radiating veins
+          c.strokeStyle = "rgba(215,245,195,.2)";
+          c.lineWidth = 0.65;
+          for (let v = 0; v < 9; v++) {
+            const va = 0.56 + (v / 8) * 5.1;
+            const vx = Math.cos(va) * r * 0.84, vy = Math.sin(va) * r * 0.84;
+            c.beginPath();
+            c.moveTo(0, 0);
+            c.quadraticCurveTo(Math.cos(va + 0.08) * r * 0.42, Math.sin(va + 0.08) * r * 0.42, vx, vy);
+            c.stroke();
+            const bx = Math.cos(va + 0.04) * r * 0.52, by = Math.sin(va + 0.04) * r * 0.52;
+            c.beginPath();
+            c.moveTo(bx, by);
+            c.lineTo(bx + Math.cos(va + 0.42) * r * 0.24, by + Math.sin(va + 0.42) * r * 0.24);
+            c.moveTo(bx, by);
+            c.lineTo(bx + Math.cos(va - 0.36) * r * 0.22, by + Math.sin(va - 0.36) * r * 0.22);
+            c.stroke();
+          }
+
+          // Stem center hub
+          c.fillStyle = "#2b4d24";
+          c.beginPath();
+          c.arc(0, 0, r * 0.085, 0, 6.283);
+          c.fill();
+
+          if (p.flower) {
+            drawWaterLily(c, -r * 0.18, r * 0.14, r * 0.46, p.flower === 2, t, p.phase);
+          }
+          c.restore();
+        }
+
+        function sizePond() {
+          if (!glc || !fxc) return;
+          W = window.innerWidth;
+          H = window.innerHeight;
+          D = Math.min(window.devicePixelRatio || 1, 2);
+          for (const c of [glc, fxc]) {
+            c.width = Math.round(W * D);
+            c.height = Math.round(H * D);
+          }
+          const cell = Math.max(4, Math.sqrt((W * H) / 70000));
+          gw = Math.ceil(W / cell);
+          gh = Math.ceil(H / cell);
+          A = new Float32Array(gw * gh);
+          B = new Float32Array(gw * gh);
+          hb = new Uint8Array(gw * gh);
+          if (gl) {
+            gl.viewport(0, 0, glc.width, glc.height);
+            gl.uniform2f(uPx, 1 / gw, 1 / gh);
+          }
+          if (!fish.length) populate();
+          makePads();
+        }
+
+        function pondFrame(t) {
+          if (!pondOn || prefersReducedMotion) {
+            rafId = 0;
+            return;
+          }
+          rafId = requestAnimationFrame(pondFrame);
+          frameN++;
+          if (Math.random() < 0.018) disturb(rnd(W * 0.1, W * 0.9), rnd(H * 0.1, H * 0.9), rnd(0.25, 0.65), 1);
+          updBoids();
+          for (const f of fish) f.update();
+          updatePads(t);
+          stepWater();
+
+          if (Math.random() < 0.012) addRipple(rnd(W * 0.08, W * 0.92), rnd(H * 0.08, H * 0.92), rnd(20, 38), 0.28);
+
+          if (gl) {
+            gl.clearColor(0, 0, 0, 0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, texH);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gw, gh, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, hb);
+            gl.uniform1f(uT, t * 0.001);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          }
+
+          if (fc) {
+            fc.setTransform(D, 0, 0, D, 0, 0);
+            fc.clearRect(0, 0, W, H);
+            updateRipples(fc);
+            for (const f of fish) f.shadow(fc, t);
+            for (const f of fish) f.draw(fc, t);
+            for (const p of pads) drawPad(fc, p, t);
+          }
+        }
+
+        setPondActive = function (active) {
+          pondOn = Boolean(active) && !prefersReducedMotion;
+          if (pondOn) {
+            if (!A) sizePond();
+            if (!rafId) rafId = requestAnimationFrame(pondFrame);
+          } else {
+            if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = 0;
+            }
+            if (active && prefersReducedMotion) {
+              if (!A) sizePond();
+              if (gl) {
+                gl.clearColor(0, 0, 0, 0);
+                gl.clear(gl.COLOR_BUFFER_BIT);
+              }
+              if (fc) {
+                fc.setTransform(D, 0, 0, D, 0, 0);
+                fc.clearRect(0, 0, W, H);
+                const t = performance.now();
+                for (const f of fish) f.shadow(fc, t);
+                for (const f of fish) f.draw(fc, t);
+                for (const p of pads) drawPad(fc, p, t);
+              }
+            }
+          }
+        };
+
+        window.addEventListener("pointermove", function (e) {
+          const sp = Math.hypot(e.clientX - mouse.px, e.clientY - mouse.py);
+          mouse.px = mouse.x = e.clientX;
+          mouse.py = mouse.y = e.clientY;
+          if (pondOn) {
+            disturb(e.clientX, e.clientY, 0.35 + Math.min(sp, 24) * 0.045, 2);
+            const now = performance.now();
+            if (sp > 2 && now - lastRippleT > 75) {
+              lastRippleT = now;
+              addRipple(e.clientX, e.clientY, 26 + Math.min(sp, 24), 0.36);
+            }
+          }
+        }, { passive: true });
+
+        window.addEventListener("pointerdown", function (e) {
+          if (pondOn && !e.target.closest("a,button,input,textarea")) {
+            disturb(e.clientX, e.clientY, 6.5, 3);
+            addRipple(e.clientX, e.clientY, 84, 0.58, 0);
+            addRipple(e.clientX, e.clientY, 64, 0.42, 6);
+            addRipple(e.clientX, e.clientY, 44, 0.28, 12);
+            for (const p of pads) {
+              const dx = p.x - e.clientX, dy = p.y - e.clientY;
+              const d = Math.hypot(dx, dy) || 1;
+              if (d < p.r + 90) {
+                const k = (1 - d / (p.r + 90)) * 2.4;
+                p.vx += (dx / d) * k;
+                p.vy += (dy / d) * k;
+                p.bobVel -= k * 0.035;
+                p.angVel += (Math.random() - 0.5) * 0.06;
+              }
+            }
+          }
+        });
+
+        document.addEventListener("pointerleave", function () {
+          mouse.x = mouse.y = -999;
+        });
+
+        window.addEventListener("resize", function () {
+          if (pondOn || A) sizePond();
+        });
+
+        /* Initialize theme UI & pond state */
+        syncThemeUI(root.getAttribute("data-theme") || "dark");
       })();
     </script>
   </body>
